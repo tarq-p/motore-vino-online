@@ -187,3 +187,7 @@ a.lnk:hover{color:var(--wine)}
 [hidden]{display:none!important}
 
 .novita{display:inline-block;background:#c0392b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+
+#progresso{position:relative;height:20px;margin-top:10px;background:#e5e0d8;border-radius:10px;overflow:hidden}
+#progressof{height:100%;width:0;background:var(--wine,#7a1f3d);border-radius:10px;transition:width .25s}
+#progressot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#222;text-shadow:0 0 3px #fff,0 0 3px #fff}

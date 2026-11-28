@@ -92,7 +92,7 @@
   <div class="chips" id="types" style="margin-top:16px"></div>
   <div class="chips" id="paesi" style="margin-top:8px" hidden></div>
   <div id="status"></div>
-  <div id="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="display:none"><div id="barraf"></div><span id="barrat"></span></div>
+  <div id="progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="display:none"><div id="progressof"></div><span id="progressot"></span></div>
   <div id="autositi" class="small" style="margin-top:4px"></div><div class="prog" id="autoprog"><i></i></div>
   <div id="datawarn"></div>
 
@@ -601,7 +601,7 @@ function loadTile(key){
     document.head.appendChild(sc);
   });
 }
-function barra(f){ const b=$('barra'); if(f==null){ b.style.display='none'; return; } const p=Math.max(0,Math.min(100,Math.round(f*100))); b.style.display='block'; $('barraf').style.width=p+'%'; $('barrat').textContent=p+'%'; b.setAttribute('aria-valuenow',p); }
+function progr(f){ const b=$('progresso'); if(f==null){ b.style.display='none'; return; } const p=Math.max(0,Math.min(100,Math.round(f*100))); b.style.display='block'; $('progressof').style.width=p+'%'; $('progressot').textContent=p+'%'; b.setAttribute('aria-valuenow',p); }
 async function cercaNeiDati(g,R,sel){
   if(!META) throw new Error('non trovo i dati');
   const T=META.tile, have=new Set(META.tiles), keys=[];
@@ -613,9 +613,9 @@ async function cercaNeiDati(g,R,sel){
       }
     $('status').textContent='Leggo i dati di quel comune...';
   }
-  let fatte=0; barra(0);
-  const parts=await Promise.all(keys.map(async k=>{ const x=await loadTile(k); fatte++; barra(fatte/(keys.length||1)); return x; })), out=[];
-  barra(1);
+  let fatte=0; progr(0);
+  const parts=await Promise.all(keys.map(async k=>{ const x=await loadTile(k); fatte++; progr(fatte/(keys.length||1)); return x; })), out=[];
+  progr(1);
   // i negozi di vino online vendono in tutta Italia: li prendo tutti, a qualsiasi distanza dal comune
   if(sel.includes('ecommerce')) parts.push((window.MV_ECOMMERCE||[]).map(o=>Object.assign(o.slice(),{_naz:1})));
   if(sel.includes('importatore')){    // importatori esteri: righe [id,nome,paese,tipo,tel,sito,email,social,indirizzo,lat,lon], dati/importatori.js
@@ -773,7 +773,7 @@ $('go').onclick = async ()=>{
   }catch(e){
     $('status').textContent='Qualcosa non ha funzionato: '+e.message+'.'; emptyMsg='Qualcosa non ha funzionato: '+e.message+'.'; render();
   }
-  barra(null); $('go').disabled=false;
+  progr(null); $('go').disabled=false;
 };
 
 // ---- contatti
