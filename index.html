@@ -102,6 +102,9 @@
     <div class="l"><div id="count"></div><div id="esiticount" class="small"></div></div>
     <button class="ghost" id="bfiltra" aria-expanded="false" aria-controls="filtri" style="display:inline-flex;gap:6px;align-items:center"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtra</button>
   </div>
+  <div id="listabar" class="listabar"><span><b>La mia lista</b> <span id="listacount">0</span> <span class="novita">Novità</span></span>
+    <button class="ghost" id="listamostra" type="button">Mostra solo la lista</button>
+    <button class="ghost" id="listavuota" type="button">Svuota</button></div>
   <div id="nascosti" class="small" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><span id="nasctxt"></span><label style="flex-direction:row;font-weight:600;font-size:13px;gap:6px;align-items:center"><input type="checkbox" id="fnasc"> mostrali</label></div>
   <div id="filtri" hidden>
     <div class="filters">
@@ -110,6 +113,7 @@
       <label id="fverLab" hidden>Verifica del sito<select id="fver"><option value="">Tutti</option><option value="SI">Solo «adatto»</option><option value="SIFORSE">Adatto o forse</option></select></label>
       <label>Distanza dalla mia sede<select id="fsede"><option value="">Qualsiasi</option><option value="50">Entro 50 km</option><option value="100">Entro 100 km</option><option value="200">Entro 200 km</option><option value="400">Entro 400 km</option></select></label>
       <label>Come contattarli<select id="fcontact"><option value="">Tutti (WhatsApp, email o telefono)</option><option value="0">Solo con WhatsApp</option><option value="1">Con WhatsApp o email</option></select></label>
+      <label>Stato nella mia lista <span class="novita">Novità</span><select id="fstato"></select></label>
       <label>Ordina per<select id="fordine"><option value="prob">Punteggio (dal più alto)</option><option value="sede">Vicinanza alla mia sede</option><option value="canale">Prima WhatsApp, poi email, poi telefono</option></select></label>
     </div>
   </div>
@@ -1095,8 +1099,8 @@ async function leggiSitiPrimi(){
 }
 function salvaEsito(id,stato){
   const l=leads[id]; if(!l) return; const ls=leadScore(l);
-  if(stato===ESITI[0]) delete esiti[id];
-  else esiti[id]={stato, nome:l.nome, tipo:l.type, cucina:l.cucina, comune:l.ric, lead:ls.lead, fit:ls.fit, conf:ls.conf, ind:ls.ind, data:new Date().toISOString().slice(0,10)};
+  if(stato===ESITI[0] && !(esiti[id]&&esiti[id].nota)) delete esiti[id];
+  else esiti[id]={...(esiti[id]||{}), stato, nome:l.nome, tipo:l.type, cucina:l.cucina, comune:l.ric, lead:ls.lead, fit:ls.fit, conf:ls.conf, ind:ls.ind, data:new Date().toISOString().slice(0,10)};
   save('mv_esiti',esiti); aggiornaEsiti();
 }
 // quando premi WhatsApp, Email o Chiama il motore segna da solo "Contattato", con data e canale (resta nel tuo browser)
@@ -1123,7 +1127,17 @@ function esportaEsiti(){
   const b=new Blob(['\ufeff'+righe.join('\n')],{type:'text/csv;charset=utf-8'}), u=URL.createObjectURL(b), a=document.createElement('a');
   a.href=u; a.download='esiti-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000);
 }
-function aggiornaEsiti(){ const n=Object.keys(esiti).length, ok=Object.values(esiti).filter(e=>/ordine|^cliente$/i.test(e.stato)).length;
+// ---- la mia lista: stato (gli stessi di «Com'è andata?») e nota per ogni locale, salvati nel browser (nessuna esportazione dalla lista)
+let SOLO_LISTA=false;
+$('fstato').innerHTML='<option value="">Tutti</option><option value="nuovo">Senza stato (da lavorare)</option><option value="lista">Solo quelli nella mia lista</option>'+ESITI.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+function inLista(id){ const e=esiti[id]; return !!e && (e.stato!==ESITI[0] || !!e.nota); }
+function passaLista(l){ const f=SOLO_LISTA?'lista':$('fstato').value; if(!f) return true; return f==='nuovo' ? !inLista(l.id) : f==='lista' ? inLista(l.id) : (esiti[l.id]||{}).stato===ESITI[+f]; }
+function aggiornaListaBar(){ const b=$('listacount'); if(!b) return; b.textContent=Object.keys(esiti).filter(inLista).length; $('listamostra').textContent=SOLO_LISTA?'Torna ai risultati':'Mostra solo la lista'; }
+function creaEsito(l,stato){ const ls=leadScore(l); return {stato, nome:l.nome, tipo:l.type, cucina:l.cucina, comune:l.ric, lead:ls.lead, fit:ls.fit, conf:ls.conf, ind:ls.ind, data:new Date().toISOString().slice(0,10)}; }
+function controlliNota(id){ const n=(esiti[id]||{}).nota||'';
+  return `<button class="lnk" type="button" data-nota="${esc(id)}">${n?'Nota ✎':'Aggiungi una nota'}</button>
+    <textarea class="notatxt" data-notatesto="${esc(id)}" placeholder="Nota (chi hai sentito, cosa ha detto...)" ${n?'':'hidden'}>${esc(n)}</textarea>`; }
+function aggiornaEsiti(){ aggiornaListaBar(); const n=Object.keys(esiti).length, ok=Object.values(esiti).filter(e=>/ordine|^cliente$/i.test(e.stato)).length;
   const c=Object.values(esiti).filter(e=>e.stato!==ESITI[0]).length;
   $('esiticount').innerHTML = n ? `Contattati: ${c}${ok?' · ordini o clienti: '+ok:''} · <a href="#" id="esporta" style="font-weight:600">Esporta gli esiti</a>` : ''; }
 
@@ -1138,7 +1152,7 @@ function filtered(){
     (c===''||canale(l)<=+c) &&
     (!$('fver').value||($('fver').value==='SI'?l.vi==='SI':!!l.vi)) &&
     (!maxSede||l.kmSede==null||l.kmSede<=maxSede) &&
-    true
+    passaLista(l)
   ).sort((a,b)=>perCanale ? (canale(a)-canale(b)||leadN(b)-leadN(a)||a.km-b.km)
     : perSede&&a.kmSede!=null&&b.kmSede!=null ? (a.kmSede-b.kmSede||leadN(b)-leadN(a)||canale(a)-canale(b))
     : (leadN(b)-leadN(a)||canale(a)-canale(b)||a.km-b.km));      // a parità di punteggio, prima chi ha WhatsApp
@@ -1154,7 +1168,7 @@ function card(l){
     mail?`<span>${IC.mail}${esc(mail)}</span>`:'',
     ...Object.values((locInfo[l.id]||{}).social||{}).map(u=>urlSicuro(u)).concat([web, ig, soc]).sort((a,b)=>(etichettaLink(a)==='Sito'?0:1)-(etichettaLink(b)==='Sito'?0:1)).map(link)
   ].filter(Boolean).join('');
-  return `<article class="lead" data-lid="${esc(l.id)}">
+  return `<article class="lead${inLista(l.id)?' st-'+ESITI.indexOf(esiti[l.id].stato):''}" data-lid="${esc(l.id)}">
     <div class="score ${ls.lead==null?'wait':ls.classe}" title="Punteggio da 0 a 100: da chi partire. È una stima, non una garanzia">${ls.lead==null?'':ls.lead}</div>
     <div>
       <div class="name">${esc(l.nome)}${ls.lead==null?'':`<span class="prio ${ls.classe}">${LS_CLASSI[ls.classe]}</span>`}${nasc==='prod'?'<span class="prio prod">Probabile produttore</span>':nasc==='tu'?'<span class="prio prod">Tolto da te</span>':ls.prod==='dubbio'?'<span class="prio dub">Forse un produttore: verifica</span>':ls.prod==='proprio'?'<span class="prio dub">Produce vino proprio</span>':''}${ls.catena?'<span class="prio prod" title="Di solito il vino lo sceglie la sede centrale">Catena</span>':''}</div>
@@ -1175,6 +1189,7 @@ function card(l){
           : (nasc==='prod'||ls.prod==='dubbio') ? `<button class="lnk" data-sicli="${esc(l.id)}">È un cliente: tienilo</button>${nasc?'':`<button class="lnk" data-nocli="${esc(l.id)}">Non è un cliente</button>`}`
           : `<button class="lnk" data-nocli="${esc(l.id)}" title="Lo tolgo dall'elenco e non te lo ripropongo">Non è un cliente</button>`}
         <select data-esito="${esc(l.id)}" title="Com'è andata?" aria-label="Com'è andata?">${ESITI.map(x=>`<option${x===es?' selected':''}>${x}</option>`).join('')}</select>
+        ${controlliNota(l.id)}
       </div>
       ${(esiti[l.id]&&esiti[l.id].primo)?`<div class="small">Contattato il ${esc(esiti[l.id].primo.split('-').reverse().join('/'))}${(esiti[l.id].canali||[]).length?' · '+esc(esiti[l.id].canali.join(' + ')):''}</div>`:''}
     </div>
@@ -1210,13 +1225,17 @@ function render(dalServer){
 }
 document.addEventListener('toggle',e=>{ const d=e.target; if(d.dataset&&d.dataset.dl){ if(d.open) APERTI.add(d.dataset.dl); else APERTI.delete(d.dataset.dl); } },true);
 $('bfiltra').addEventListener('click',()=>{ const f=$('filtri'); f.hidden=!f.hidden; $('bfiltra').setAttribute('aria-expanded',String(!f.hidden)); });
-['q','ftype','fver','fcontact','fsede','fordine','fnasc'].forEach(id=>$(id).addEventListener('input',()=>{ MOSTRA=30; render(); }));
+['q','ftype','fver','fcontact','fsede','fordine','fnasc','fstato'].forEach(id=>$(id).addEventListener('input',()=>{ MOSTRA=30; render(); }));
 $('altri').addEventListener('click',e=>{ if(e.target.id==='piu'){ MOSTRA+=30; render(); } });
 $('rows').addEventListener('change',e=>{ const el=e.target;
-  if(el.dataset.esito) salvaEsito(el.dataset.esito, el.value);
+  if(el.dataset.esito){ salvaEsito(el.dataset.esito, el.value); const a=el.closest('article'); if(a) a.className='lead'+(inLista(el.dataset.esito)?' st-'+ESITI.indexOf(esiti[el.dataset.esito].stato):''); if($('fstato').value||SOLO_LISTA) render(); }
+  if(el.dataset.notatesto){ const id=el.dataset.notatesto, l=leads[id]; if(l){ if(!esiti[id]) esiti[id]=creaEsito(l,ESITI[0]); esiti[id].nota=el.value.slice(0,600); if(!esiti[id].nota && esiti[id].stato===ESITI[0]) delete esiti[id]; save('mv_esiti',esiti); aggiornaEsiti(); const a=el.closest('article'); if(a) a.className='lead'+(inLista(id)?' st-'+ESITI.indexOf(esiti[id].stato):''); } }
   if(el.dataset.ver){ const id=el.dataset.ver; const v=verif[id]||{}; if(el.value) v[el.dataset.vf]=el.value; else delete v[el.dataset.vf];
     if(Object.keys(v).length) verif[id]=v; else delete verif[id]; save('mv_ver',verif); ridisegnaCard(id,true); }
 });
+$('rows').addEventListener('click',e=>{ const n=e.target.closest('[data-nota]'); if(n){ const t=n.closest('article').querySelector('[data-notatesto]'); t.hidden=!t.hidden; if(!t.hidden) t.focus(); } });
+$('listamostra').onclick=()=>{ SOLO_LISTA=!SOLO_LISTA; MOSTRA=30; aggiornaListaBar(); render(); };
+$('listavuota').onclick=()=>{ const k=Object.keys(esiti).filter(inLista); if(k.length && confirm('Svuoto tutta la lista di lavoro? Si cancellano anche gli esiti e le note.')){ k.forEach(i=>delete esiti[i]); save('mv_esiti',esiti); SOLO_LISTA=false; aggiornaEsiti(); render(); } };
 $('esiticount').addEventListener('click',e=>{ if(e.target.id==='esporta'){ e.preventDefault(); esportaEsiti(); } });
 $('rows').addEventListener('click',e=>{ const b=e.target.closest('[data-leggi]'); if(b) leggiSitoLocale(b.dataset.leggi,b); });
 $('rows').addEventListener('click',e=>{
