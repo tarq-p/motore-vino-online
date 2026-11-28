@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vendiltuovino.it · Trova chi compra il tuo vino</title>
+<meta name="description" content="Trova ristoranti, enoteche e hotel che comprano il tuo vino: il vino giusto per ciascuno e il messaggio già pronto.">
+<meta name="theme-color" content="#7b1e3a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:title" content="vendiltuovino.it · Trova chi compra il tuo vino">
+<meta property="og:url" content="https://tarq-p.github.io/motore-vino-online/">
+<meta property="og:site_name" content="vendiltuovino.it">
+<meta property="og:description" content="Ristoranti, enoteche e hotel di qualsiasi comune, il vino giusto per ciascuno e il messaggio già pronto. Versione pilota.">
+<meta property="og:image" content="https://tarq-p.github.io/motore-vino-online/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b1e3a'/%3E%3Cpath d='M20 12h24c1 14-3 24-12 25-9-1-13-11-12-25z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 24h20c-1 8-4 11-10 12-6-1-9-4-10-12z' fill='%23d3a85c'/%3E%3Cpath d='M32 37v16M23 53h18' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<header class="hero"><div class="in">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24c1 15-3 25-12 26-9-1-13-11-12-26z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M22 23h20c-1 8-4 11-10 12-6-1-9-4-10-12z" fill="#d3a85c"/><path d="M32 37v17M23 54h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span>vendiltuovino.it</span></div>
+  <h1 data-copy="h1">Trova i locali che comprano il tuo vino</h1>
+  <p data-copy="sub">Scegli dove vuoi vendere, anche lontano da te: ti mostro ristoranti, enoteche e hotel di quel comune, oppure importatori all'estero, con il vino giusto per ciascuno e il messaggio già pronto.</p>
+</div></header>
+
+<div class="wrap">
+
+<!-- 1 · IL TUO VINO -->
+<section class="card" id="s1">
+  <h2><span class="num">1</span><span data-copy="t1">Racconta il tuo vino</span></h2>
+  <p class="lead-in" data-copy="l1">Scrivi l'indirizzo del tuo sito, oppure carica la brochure: leggo io i vini. Se preferisci, scrivili a mano qui sotto.</p>
+
+  <div class="vie">
+    <div class="via">
+      <div class="vt">Hai un sito?</div>
+      <label>Il sito della tua cantina<input id="siteurl" placeholder="https://www.miacantina.it"></label>
+      <button id="anago" class="big" data-copy="bAna">Leggi il mio sito</button>
+      <div class="small" id="anastatus"></div><div class="prog" id="anaprog"><i></i></div>
+    </div>
+    <div class="oppure"><span>oppure</span></div>
+    <div class="via">
+      <div class="vt">Non hai un sito?</div>
+      <div class="small" style="margin:-2px 0 0">Carica la brochure o il listino (PDF): leggo i vini che trovo.</div>
+      <label class="ghostbtn" style="align-self:flex-start">Scegli la brochure (PDF)<input type="file" id="brfile" accept="application/pdf,.pdf" hidden></label>
+      <span class="small" id="brnome"></span>
+      <button class="big" id="branal" disabled>Analizza la brochure</button>
+      <div class="small" id="brstatus"></div><div class="prog" id="brprog"><i></i></div>
+    </div>
+  </div>
+  <div class="small" style="margin-top:10px">Vuoi solo provare? <a href="#" id="esempio">Prova con una cantina di esempio</a></div>
+  <div id="anaresult"></div>
+
+  <hr class="sep">
+  <div class="row" style="margin-bottom:12px">
+    <label style="flex:1 1 220px">Come si chiama la tua cantina?<input id="cantina" placeholder="es. Cantina Rossi"></label>
+    <label style="flex:1 1 220px">Dove si trova?<input id="territorio" placeholder="es. Barolo, nelle Langhe"></label>
+  </div>
+  <div style="font-weight:600;margin:4px 0 8px">I tuoi vini</div>
+  <div id="wines"></div>
+  <div class="row" style="margin:2px 0 6px;align-items:center">
+    <button class="ghost" id="addwine">+ Aggiungi un vino</button>
+    <label class="ghostbtn">Carica schede tecniche (PDF)<input type="file" id="skfile" accept="application/pdf,.pdf" multiple hidden></label>
+  </div>
+  <div class="small" id="skstatus" style="margin-bottom:6px"></div><div class="prog" id="skprog"><i></i></div>
+
+
+
+
+</section>
+
+<!-- 2 · DOVE CERCARE -->
+<section class="card" id="s2">
+  <h2><span class="num">2</span><span data-copy="t2">Scegli dove cercare</span></h2>
+  <p class="lead-in" data-copy="l2">Dove vuoi vendere? Scegli un comune qualsiasi d'Italia, vicino o lontano da te. Più è lontano, più i messaggi propongono di spedire una bottiglia.</p>
+  <div class="modo" id="modo" role="tablist" aria-label="Dove vuoi vendere">
+    <button type="button" role="tab" data-modo="italia" aria-selected="true">In Italia<small>ristoranti, enoteche, hotel</small></button>
+    <button type="button" role="tab" data-modo="estero" aria-selected="false">All'estero <span class="novita">Novità</span><small>importatori in Belgio, Paesi Bassi, Germania</small></button>
+  </div>
+  <div class="row" id="rigaItalia">
+    <div class="field-comune"><label>Dove vuoi cercare<input id="comune" placeholder="es. Milano, Bologna, Foggia" autocomplete="off"></label><div id="sugg"></div></div>
+    <label>Entro quanti km<input id="radius" type="number" value="10" min="1" max="30" style="width:110px"></label>
+    <button id="go" class="big" data-copy="bGo">Trova i locali</button>
+  </div>
+  <div id="rigaEstero" hidden>
+    <p class="small" style="margin:0 0 10px">Quelli con il segno <b>Verificato</b> hanno il sito letto e controllato: partono da quelli.</p>
+    <button id="goEstero" class="big" type="button">Trova gli importatori</button>
+  </div>
+  <div class="chips" id="types" style="margin-top:16px"></div>
+  <div class="chips" id="paesi" style="margin-top:8px" hidden></div>
+  <div id="status"></div>
+  <div id="autositi" class="small" style="margin-top:4px"></div><div class="prog" id="autoprog"><i></i></div>
+  <div id="datawarn"></div>
+
+  <div id="risultati" style="margin-top:22px">
+  <div id="legenda" class="small" style="margin:0 0 8px">Il punteggio dice da chi partire: più è alto, più il locale è adatto ai tuoi vini. È una stima, non una garanzia. </div>
+  <div class="bar" id="barra">
+    <div class="l"><div id="count"></div><div id="esiticount" class="small"></div></div>
+    <button class="ghost" id="bfiltra" aria-expanded="false" aria-controls="filtri" style="display:inline-flex;gap:6px;align-items:center"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtra</button>
+  </div>
+  <div id="nascosti" class="small" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><span id="nasctxt"></span><label style="flex-direction:row;font-weight:600;font-size:13px;gap:6px;align-items:center"><input type="checkbox" id="fnasc"> mostrali</label></div>
+  <div id="filtri" hidden>
+    <div class="filters">
+      <label>Cerca nel nome<input id="q" placeholder="nome o via"></label>
+      <label>Tipo di locale<select id="ftype"></select></label>
+      <label id="fverLab" hidden>Verifica del sito<select id="fver"><option value="">Tutti</option><option value="SI">Solo «adatto»</option><option value="SIFORSE">Adatto o forse</option></select></label>
+      <label>Distanza dalla mia sede<select id="fsede"><option value="">Qualsiasi</option><option value="50">Entro 50 km</option><option value="100">Entro 100 km</option><option value="200">Entro 200 km</option><option value="400">Entro 400 km</option></select></label>
+      <label>Come contattarli<select id="fcontact"><option value="">Tutti (WhatsApp, email o telefono)</option><option value="0">Solo con WhatsApp</option><option value="1">Con WhatsApp o email</option></select></label>
+      <label>Ordina per<select id="fordine"><option value="prob">Punteggio (dal più alto)</option><option value="sede">Vicinanza alla mia sede</option><option value="canale">Prima WhatsApp, poi email, poi telefono</option></select></label>
+    </div>
+  </div>
+  <div id="nohint"></div>
+  <div id="empty"></div>
+  <div id="rows"></div>
+  <div id="altri" style="text-align:center;margin:14px 0 4px"></div>
+  </div>
+</section>
+
+<!-- 3 · MESSAGGI -->
+<section class="card" id="s3">
+  <h2><span class="num">3</span><span data-copy="t3">Rivedi i messaggi</span></h2>
+  <p class="lead-in" data-copy="l3">Ogni locale qui sopra ha già il suo messaggio. Qui puoi cambiare il testo: uno per i locali vicini e uno per quelli lontani.</p>
+  <details><summary class="small" style="font-weight:600">Modifica i messaggi e vedi le anteprime</summary>
+  <div id="msgctx" class="small" style="margin:10px 0 12px"></div>
+  <div class="tplgrid">
+    <label>Se il locale è vicino (fino a 60 km dalla tua sede) <span id="bnear" class="badge"></span>
+      <textarea id="tpl"></textarea></label>
+    <label>Se il locale è lontano (oltre 60 km) <span id="bfar" class="badge"></span>
+      <textarea id="tplFar"></textarea></label>
+    <label id="labImp" hidden>Messaggio agli importatori (in inglese)
+      <textarea id="tplImp"></textarea></label>
+  </div>
+  <div class="small" style="margin:6px 0 14px">Cambiali come vuoi. <code>{nome}</code> il locale · <code>{chi}</code> tu · <code>{spunto}</code> una frase su quel locale, se il suo sito dice qualcosa di utile · <code>{abbinamento}</code> il vino giusto per quel locale · <code>{vino}</code> l'elenco dei tuoi vini. Ai distributori e ai grossisti scrivo un messaggio diverso, pensato per chi rivende.</div>
+  <div style="font-weight:600;margin-bottom:2px">Come risultano per i tipi di locale che hai scelto</div>
+  <div id="anamsg"></div>
+  </details>
+</section>
+
+</div>
+
+<script src="dati/index.js"></script>
+<script src="dati/comuni.js"></script>
+<script src="dati/cantina.js"></script>
+<script src="dati/ecommerce.js"></script>
+<script src="dati/importatori.js"></script>
+<script>
+// ---- testi della pagina
+const COPY = {
+  a: {
+    h1:'Trova i locali che comprano il tuo vino',
+    sub:'Scegli dove vuoi vendere, anche lontano da te: ti mostro ristoranti, enoteche e hotel di quel comune, oppure importatori all\'estero, con il vino giusto per ciascuno e il messaggio già pronto.',
+    t1:'Il tuo vino', t2:'Dove cercare', t3:'I messaggi',
+    l1:'Scrivi il sito della tua cantina o carica la brochure: leggo io i vini. Oppure aggiungili a mano.',
+    l2:'Dove vuoi vendere? Scegli un comune qualsiasi d\'Italia, vicino o lontano da te. Più è lontano, più i messaggi propongono di spedire una bottiglia.',
+    l3:'Ogni locale ha già il suo messaggio. Qui puoi cambiarlo.',
+    bAna:'Leggi il mio sito', bGo:'Trova i locali', hMsg:'I tuoi messaggi pronti'
+  }
+};
+const TXT = COPY.a;
+document.querySelectorAll('[data-copy]').forEach(e=>{ e.textContent = TXT[e.dataset.copy]; });
+const TYPES = {
+  enoteca:   {label:'Enoteche', base:3},
+  winebar:   {label:'Wine bar e bar', base:2},
+  ristorante:{label:'Ristoranti', base:2},
+  hotel:     {label:'Hotel e agriturismi', base:1},
+  catering:  {label:'Catering ed eventi', base:2},
+  regali:    {label:'Regali aziendali', base:1},
+  bottega:   {label:'Botteghe del gusto e gastronomie', base:2},
+  ecommerce: {label:'E-commerce di vino (tutta Italia)', base:2},
+  distributore:{label:'Distributori e grossisti', base:2},
+  importatore:{label:'Importatori esteri', base:2}
+};
+const PAESI = {BE:'Belgio', NL:'Paesi Bassi', DE:'Germania'};   // importatori: dati/importatori.js (estrai_importatori.py)
+const $ = id => document.getElementById(id);
+// Dati che arrivano da fuori (elenchi di terzi, sito della cantina): mai fidarsi, anche se vengono mostrati come testo.
+function urlSicuro(u){                 // solo collegamenti http/https; "www.sito.it" diventa "http://www.sito.it"
+  u=String(u==null?'':u).trim(); if(!u||u.length>300) return '';
+  if(/^[a-z][a-z0-9+.\-]*:/i.test(u)) return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';
+  return /^[^\s"'<>@]+\.[^\s"'<>@]+$/.test(u)?'http://'+u:'';
+}
+function mailSicura(m){ m=String(m==null?'':m).trim(); return /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(m)?m:''; }
+function telSicuro(t){ t=String(t==null?'':t).trim(); return /^[+\d][\d\s().\-]{5,24}$/.test(t)?t:''; }
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+let leads = {};   // solo i risultati dell'ultima ricerca: niente archivio
+// punteggio calcolato sul server: risultati ricevuti, schede visibili e messaggi di esempio da calcolare
+let PUNT = {}, DET = {}, VER = {}, puntKey = '', puntErr = '', puntFirmaErr = '', puntInCorso = false, puntAncora = false, puntTimer = null;
+let CERCATO = false;   // true dopo la prima ricerca: prima non si mostrano legenda, filtri e riquadri vuoti
+let MOSTRA = 30;     // schede mostrate: 30 per volta
+let RIGHE = [], CAMPIONI = []; const CAMP_CACHE = {}; let AUTO_PRONTO = false;   // true dopo una ricerca: leggo i siti dei primi let SENZA_CONTATTI = 0, FAST_TOLTI = 0;
+let noCli = load('mv_no', {}), siCli = load('mv_si', {}), TOP = new Set();   // tolti da te · confermati da te · primi 20
+let _sedeKey=null,_sede=null;   // cache della sede (comune della cantina)
+try{ localStorage.removeItem('mv_leads'); localStorage.removeItem('mv_last'); }catch(e){}   // pulisce l'archivio delle versioni precedenti
+let emptyMsg = 'Scegli dove vuoi cercare e premi «'+TXT.bGo+'»: in pochi secondi hai l\'elenco.';
+
+const NEW_TPL = 'Buongiorno, ho visto {nome} e penso di avere il vino giusto per voi.{spunto} Sono {chi}. {abbinamento} Avete già in carta vini della nostra zona? Vi lascio una bottiglia da assaggiare, senza impegno: se piace ai vostri clienti ne parliamo, altrimenti nessun problema. Vi preparo anche il listino per i locali. Posso passare 15 minuti questa settimana?';
+const ECOM_TPL = 'Buongiorno, ho visto {nome} e penso che i nostri vini possano entrare nel vostro catalogo online.{spunto} Sono {chi}. {abbinamento} Vi spedisco campioni e listino: se piacciono ai vostri clienti ne parliamo, altrimenti nessun problema. Posso chiamarvi 10 minuti questa settimana?';
+const DIST_TPL = 'Buongiorno, ho visto {nome} e penso che i nostri vini possano entrare nel vostro catalogo.{spunto} Sono {chi}. {abbinamento} Vi mando campioni e listino: se piacciono ai vostri clienti ne parliamo, altrimenti nessun problema. Posso chiamarvi 10 minuti questa settimana?';
+const IMPORT_TPL = 'Dear team at {nome}, I am writing on behalf of {chiEn}. I came across your range and I believe our wines could fit well in your Italian portfolio: {vinoEn}, made in small quantities. May I send you samples and our export price list, with no commitment? I would also be glad to have a short call this week. Kind regards, {cantina}';
+const FAR_KM = 60;   // oltre questa distanza dalla sede non si passa di persona: si spedisce
+const FAR_TPL = 'Buongiorno, ho visto {nome} e penso di avere il vino giusto per voi.{spunto} Sono {chi}. {abbinamento} Avete già in carta vini della nostra zona? Vi spedisco una bottiglia da assaggiare, senza impegno: se piace ai vostri clienti ne parliamo, altrimenti nessun problema. Vi mando anche il listino per i locali. Posso chiamarvi 10 minuti questa settimana?';
+const cfg = load('mv_cfg3', {cantina:'', territorio:'', wines:[], tpl:NEW_TPL, tplFar:FAR_TPL});
+if(!Array.isArray(cfg.wines)) cfg.wines=[];
+if(!cfg.tpl) cfg.tpl=NEW_TPL;
+if(!cfg.tplFar) cfg.tplFar=FAR_TPL;
+if(!cfg.tplImp) cfg.tplImp=IMPORT_TPL;
+const saveCfg = () => save('mv_cfg3', cfg);
+delete cfg.br; delete cfg.brAllega; delete cfg.brFatta; try{ localStorage.removeItem('mv_brimg'); }catch(e){}   // brochure tolta
+
+// ---- Stili dei vini (solo le etichette: abbinamenti e punteggio si calcolano sul server, /api/punteggio)
+const STYLES = {
+  bollicine:{label:'Bollicine / spumante'}, bianco_fresco:{label:'Bianco fresco'}, bianco_strutt:{label:'Bianco strutturato'},
+  rosato:{label:'Rosato'}, rosso_leggero:{label:'Rosso giovane o leggero'}, rosso_strutt:{label:'Rosso strutturato'}, dolce:{label:'Dolce o passito'}
+};
+function myWines(){return cfg.wines.filter(w=>w.name&&w.name.trim())}
+
+// ---- modo di ricerca: in Italia (locali) o all'estero (importatori)
+let MODO='italia', SCELTI_IT=null;
+function setModo(m){
+  if(m===MODO) return;
+  const chips=[...document.querySelectorAll('#types input')];
+  if(m==='estero'){ SCELTI_IT=chips.filter(i=>i.checked&&i.value!=='importatore').map(i=>i.value); chips.forEach(i=>i.checked=(i.value==='importatore')); }
+  else { chips.forEach(i=>i.checked=i.value!=='importatore' && (SCELTI_IT?SCELTI_IT.includes(i.value):true)); }
+  MODO=m;
+  document.querySelectorAll('#modo button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.modo===m)));
+  const est=m==='estero';
+  $('rigaItalia').hidden=est; $('rigaEstero').hidden=!est; $('types').hidden=est; $('paesi').hidden=!est;
+  $('fverLab').hidden=!est; $('ftype').closest('label').hidden=est; $('fsede').closest('label').hidden=est;
+  $('fver').value=''; $('ftype').value='';
+  $('tpl').closest('label').hidden=est; $('tplFar').closest('label').hidden=est; $('labImp').hidden=!est;
+  $('legenda').textContent = est ? 'Verificato = ho letto il sito dell\'importatore: compra da produttori e tratta vino italiano. Il punteggio è una stima, non tarata su importatori veri.' : 'Il punteggio dice da chi partire: più è alto, più il locale è adatto ai tuoi vini. È una stima, non una garanzia.';
+  $('s2').querySelector('.lead-in').textContent = est ? 'Importatori e negozi di vino in Belgio, Paesi Bassi e Germania: scegli i paesi e premi il pulsante. Il messaggio è in inglese e lo puoi cambiare al punto 3.' : TXT.l2;
+  $('status').textContent=''; leads={}; CERCATO=false; emptyMsg = est ? 'Premi «Trova gli importatori».' : 'Scegli dove vuoi cercare e premi «'+TXT.bGo+'»: in pochi secondi hai l\'elenco.';
+  render(); renderSampleMsgs();
+}
+document.querySelectorAll('#modo button').forEach(b=>b.addEventListener('click',()=>setModo(b.dataset.modo)));
+$('goEstero').addEventListener('click',()=>$('go').click());
+
+// ---- UI iniziale
+$('types').innerHTML = Object.entries(TYPES).map(([k,t])=>
+  `<label class="chip"${k==='importatore'?' hidden':''}><input type="checkbox" value="${k}"${k==='importatore'?'':' checked'}> ${t.label}</label>`).join('');
+$('paesi').innerHTML = '<span class="small">Importatori in:</span> '+Object.entries(PAESI).map(([k,n])=>
+  `<label class="chip"><input type="checkbox" value="${k}" checked> ${n}</label>`).join('');
+$('paesi').hidden=true;
+$('ftype').innerHTML = '<option value="">Tutti</option>'+Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join('');
+['cantina','territorio','tpl','tplFar','tplImp'].forEach(id=>{
+  $(id).value = cfg[id]||'';
+  $(id).addEventListener('input',()=>{cfg[id]=$(id).value;saveCfg();render()});
+});
+const UVE = ["nero di troia", "uva di troia", "montepulciano", "sangiovese", "nebbiolo", "barbera", "aglianico", "primitivo", "negroamaro", "nero d'avola", "cabernet sauvignon", "cabernet", "merlot", "syrah", "dolcetto", "lambrusco", "corvina", "teroldego", "sagrantino", "cannonau", "susumaniello", "pinot nero", "refosco", "frappato", "lagrein", "schiava", "gaglioppo", "bombino nero", "malbec", "tempranillo", "bombino bianco", "falanghina", "greco", "fiano", "vermentino", "verdicchio", "trebbiano", "pecorino", "passerina", "garganega", "soave", "pinot grigio", "sauvignon", "chardonnay", "gewurztraminer", "riesling", "ribolla", "friulano", "arneis", "cortese", "catarratto", "grillo", "inzolia", "malvasia", "vernaccia", "verdeca", "minutolo", "pinot bianco", "traminer", "kerner", "moscato", "glera"];
+document.body.insertAdjacentHTML('beforeend','<datalist id="uvelist">'+UVE.map(u=>'<option value="'+u.replace(/\b\w/g,c=>c.toUpperCase())+'">').join('')+'</datalist>');
+// pulsanti degli abbinamenti: aggiungono o tolgono la parola nel campo di testo (che resta l'unica fonte)
+const ABB_CHIP = [['Pesce','pesce'],['Crudi','crudi'],['Carne rossa','carni rosse'],['Carne bianca','carni bianche'],['Formaggi','formaggi'],['Salumi','salumi'],['Aperitivo','aperitivi'],['Pizza','pizza'],['Dolci','dolci']];
+const abbRe = t => new RegExp('\\b'+t.split(' ').map(x=>x.slice(0,-1)).join('\\w*\\s+')+'\\w*','i');   // «carni rosse» trova anche «carne rossa»
+const abbHa = (txt,t) => abbRe(t).test(txt||'');
+function abbToggle(txt,t){
+  const parti=(txt||'').split(/\s*[,;]\s*|\s+e\s+(?=\S+$)/).map(x=>x.trim()).filter(Boolean);
+  if(abbHa(txt,t)) return parti.filter(x=>!abbRe(t).test(x)).join(', ');      // già presente: tolgo le voci che lo citano
+  parti.push(t); return parti.join(', ');
+}
+const WAPERTI = new Set();      // vini con "Altro" aperto
+function renderWines(){
+  $('wines').innerHTML = cfg.wines.map((w,i)=>{
+    const riep=[(w.uva||'').trim(), w.prezzo?w.prezzo+' € ai locali':'', (w.abb||'').trim()?'abbinamenti':''].filter(Boolean).join(' · ');
+    return `<div class="winerow">
+    <input data-wi="${i}" data-wf="name" value="${esc(w.name)}" placeholder="nome del vino" style="flex:2 1 160px">
+    <select data-wi="${i}" data-wf="style" style="flex:1 1 150px">${Object.entries(STYLES).map(([k,s])=>`<option value="${k}"${k===w.style?' selected':''}>${s.label}</option>`).join('')}</select>
+    <button class="ghost" data-wdel="${i}" title="Togli questo vino">Togli</button>
+    <details class="winemore" data-wo="${i}"${WAPERTI.has(i)?' open':''}><summary class="small">Altro${riep?': '+esc(riep.slice(0,80)):' (vitigno, prezzo, abbinamenti)'}</summary>
+      <div class="row" style="margin:8px 0">
+        <input data-wi="${i}" data-wf="uva" value="${esc(w.uva||'')}" placeholder="vitigno (es. Nero di Troia)" list="uvelist" style="flex:2 1 170px">
+        <input data-wi="${i}" data-wf="prezzo" value="${esc(w.prezzo||'')}" placeholder="€ ai locali" type="number" min="1" max="500" step="0.5" style="flex:1 1 110px" title="Prezzo a bottiglia per i locali (non al pubblico)">
+      </div>
+      <div class="abbchips"><span class="small">Con cosa lo consigli:</span> ${ABB_CHIP.map(([k,t])=>`<button type="button" class="abbchip${abbHa(w.abb,t)?' on':''}" data-abbwi="${i}" data-abbt="${esc(t)}">${esc(k)}</button>`).join('')}</div>
+      <input data-wi="${i}" data-wf="abb" value="${esc(w.abb||'')}" placeholder="oppure scrivi gli abbinamenti (es. brasati, carni rosse, selvaggina)" style="width:100%;margin-top:8px" title="Propongo questo vino ai locali con quella cucina prima delle regole generali">
+    </details></div>`; }).join('')
+    || '<div class="small" style="margin-bottom:8px">Nessun vino ancora: aggiungine uno e ti dico a chi proporlo.</div>';
+}
+$('wines').addEventListener('toggle',e=>{ const d=e.target; if(d.dataset&&d.dataset.wo!=null){ if(d.open) WAPERTI.add(+d.dataset.wo); else WAPERTI.delete(+d.dataset.wo); } },true);
+$('wines').addEventListener('input',e=>{
+  const el=e.target; if(el.dataset.wi==null) return;
+  cfg.wines[+el.dataset.wi][el.dataset.wf]=el.value; saveCfg(); render();
+});
+$('wines').addEventListener('click',e=>{
+  const c=e.target.closest('[data-abbwi]');
+  if(c){ const w=cfg.wines[+c.dataset.abbwi]; if(!w) return; w.abb=abbToggle(w.abb,c.dataset.abbt); saveCfg(); renderWines(); render(); return; }
+  const b=e.target.closest('[data-wdel]'); if(!b) return;
+  cfg.wines.splice(+b.dataset.wdel,1); WAPERTI.clear(); saveCfg(); renderWines(); render();
+});
+$('addwine').onclick=()=>{cfg.wines.push({name:'',style:'rosso_strutt'}); saveCfg(); renderWines();};
+renderWines();
+
+// ---- schede tecniche in PDF: le legge pdf.js (Mozilla, licenza Apache, in lib/) qui nel browser, il file non va da nessuna parte
+const SK_ETICHETTE = ['uva','uve','uvaggio','vitigno','vitigni','varietà','varieta','grape','grapes','grape variety','variety','varieties',
+  'zona di produzione','zona di origine','zona','origine','territorio','terreno','suolo','tipo di suolo','esposizione','altimetria','altitudine','vigna','vigneto','vigneti','cru',
+  'densità','densita','densità d impianto','sistema di allevamento','forma di allevamento','allevamento','età media viti','eta media viti','resa','vendemmia','raccolta','epoca di vendemmia','annata','anno',
+  'gradazione alcolica','gradazione','grado alcolico','titolo alcolometrico','alcol','alcool','alc','acidità totale','acidita totale','acidità','ph','estratto secco','zuccheri residui','zuccheri',
+  'formato','contenuto','produzione bottiglie','produzione media','produzione','lavorazione','tecnica di lavorazione','vinificazione','fermentazione','maturazione','affinamento','invecchiamento',
+  'presa di spuma','dosaggio','sboccatura','esame organolettico','note di degustazione','caratteristiche organolettiche','tasting notes','colore','profumo','sapore','gusto','bouquet',
+  'abbinamenti gastronomici','abbinamenti','abbinamento','abbinamento consigliato','food pairing','pairing','temperatura di servizio','temperatura','servire a','serving temperature',
+  'longevità','denominazione','tipologia','tipologia di vino','classificazione','nome','vino','proprietà',
+  'production','production technique','production area','soil','soil and cultivation characteristics','vinification','ageing','aging','alcohol','alcohol content','harvest','vineyard','vineyards','training system','yield','colour','color','nose','palate','appellation'];
+const SK_LAB = new RegExp('^('+SK_ETICHETTE.slice().sort((a,b)=>b.length-a.length).map(x=>x.replace(/[’']/g,' ').replace(/ /g,'\\s*')).join('|')+')\\b\\s*[:\\-–.]?\\s*(.*)$','i');
+function skPulisci(t){
+  return t.replace(/\r/g,'').replace(/[’]/g,"'")
+    .replace(/(?:\b\p{L} ){2,}\p{L}{1,2}\b/gu, m=>m.replace(/ /g,''))        // «V E N D E M M I A» → «VENDEMMIA»
+    .replace(/[ \t ]{2,}/g,'  ');
+}
+function skCampi(grezzo){
+  const t=skPulisci(grezzo), out={};
+  // riga per riga: «Etichetta: valore» oppure «ETICHETTA   valore»; se il valore è vuoto, prendo la riga dopo
+  const righe=t.split('\n').map(x=>x.trim()).filter(Boolean);
+  righe.forEach((r,i)=>{
+    const m=r.replace(/[’']/g,' ').match(SK_LAB); if(!m) return;
+    const k=norm(m[1]).replace(/\s+/g,' ').trim();
+    let v=r.slice(r.length-m[2].length).trim();
+    if(!v && i+1<righe.length && !SK_LAB.test(righe[i+1].replace(/[’']/g,' '))) v=righe[i+1];
+    for(let j=i+1; j<righe.length && v.length<220 && /^[a-zà-ú(,]/.test(righe[j]) && !SK_LAB.test(righe[j].replace(/[’']/g,' ')); j++) v+=' '+righe[j];   // il valore continua sulla riga dopo
+    if(v && !out[k]) out[k]=v.replace(/\s+/g,' ').slice(0,300);
+  });
+  const prendi=(...ks)=>{ for(const k of ks) if(out[k]) return out[k]; return ''; };
+  let uva=prendi('uva','uve','uvaggio','vitigno','vitigni','varieta','grape','grapes','grape variety','variety','varieties');
+  if(SK_LAB.test(uva.replace(/[’']/g,' ')) || !/[a-zà-ú]{3}/i.test(uva)) uva='';      // «Production», «Esposizione»…: un'altra etichetta, non un vitigno
+  if(!uva || !UVE.some(u=>norm(uva).includes(u))){         // senza etichetta: i vitigni noti citati nel testo, con la percentuale se c'è
+    const n=norm(t), trovati=UVE.filter(u=>n.includes(u)).filter((u,_,a)=>!a.some(o=>o!==u&&o.includes(u))).slice(0,3);
+    if(trovati.length) uva=trovati.map(u=>{ const p=n.match(new RegExp('(\\d{1,3})\\s*%\\s*(di\\s+)?'+u)) || n.match(new RegExp(u+'\\s*(\\d{1,3})\\s*%')); return u.replace(/\b\w/g,c=>c.toUpperCase())+(p?' '+(p[1]||p[2])+'%':''); }).join(', ');
+  }
+  let abb=prendi('abbinamenti gastronomici','abbinamenti','abbinamento','abbinamento consigliato','food pairing','pairing');
+  if(!abb){ const m=t.replace(/\n/g,' ').match(/(?:si abbina(?:\s+bene)?|si sposa(?:\s+\w+)?|si accompagna|accompagna|ideale (?:con|per accompagnare|per)|da abbinare a|perfetto con|pairs? (?:well )?with)\s+([^.;]{6,200})/i); if(m) abb=m[1]; }
+  abb=abb.replace(/\b(temperatura|servire|serving|formato|longevit).*$/i,'').replace(/^ideale per accompagnare\s*/i,'').replace(/[.:\s]+$/,'');
+  let grad=prendi('gradazione alcolica','gradazione','grado alcolico','titolo alcolometrico','alcol','alcool','alc').match(/\d{1,2}(?:[.,]\d{1,2})?(?:\s*[–-]\s*\d{1,2}(?:[.,]\d{1,2})?)?\s*%/);
+  if(!grad){ const g=[...t.matchAll(/(\d{1,2}(?:[.,]\d{1,2})?)\s*%\s*(?:vol|alc)/gi)].find(x=>+x[1].replace(',','.')>=5&&+x[1].replace(',','.')<=20); grad=g?[g[0]]:null; }
+  return { uva:uva.replace(/\s+/g,' ').slice(0,80), abb, gradazione:grad?grad[0].replace(/\s+/g,''):'',
+    servizio:prendi('temperatura di servizio','temperatura','servire a','serving temperature').slice(0,30), tipologia:prendi('tipologia','tipologia di vino','denominazione','classificazione') };
+}
+function skStile(testo, uva){      // solo indizi evidenti: lo stile si controlla sempre a mano
+  const t=norm(testo);
+  if(/spumante|metodo classico|charmat|martinotti|\bbrut\b|frizzante|perlage|presa di spuma/.test(t)) return 'bollicine';
+  if(/\brosato\b|\brose\b|cerasuolo|chiaretto/.test(t)) return 'rosato';
+  if(/passito|vendemmia tardiva|\bdolce\b.*dessert/.test(t)) return 'dolce';
+  const rosso=/vino rosso|\brosso\b|rubino|granato/.test(t), bianco=/vino bianco|\bbianco\b|paglierino|dorato/.test(t);
+  const corpo=/riserva|barrique|legno|tonneau|di corpo|strutturat|brasat|selvaggin|carni rosse|invecchiat/.test(t);
+  if(rosso && !bianco) return corpo?'rosso_strutt':'rosso_leggero';
+  if(bianco && !rosso) return corpo?'bianco_strutt':'bianco_fresco';
+  return '';
+}
+function skNome(file, testo){
+  const n=norm(testo+' '+file.name);
+  const w=cfg.wines.findIndex(w=>{ const k=norm(shortName(w.name||'')).trim(); return k.length>=3 && new RegExp('\\b'+k.replace(/[^a-z0-9 ]/g,'.')+'\\b').test(n); });
+  if(w>=0) return {i:w};
+  const titolo=skPulisci(testo).split('\n').map(x=>x.trim()).find(x=>x.length>=3 && x.length<=40 && /[a-zà-ú]{3}/i.test(x) && !/\d{3,}|@|www|tel|fax|via |s\.?r\.?l|s\.?n\.?c|societ|azienda|scheda|tecnic|sheet/i.test(x) && !SK_LAB.test(x.replace(/[’']/g,' ')));
+  const brutto=/\d{5,}|[a-f0-9]{12,}/i.test(file.name) || /schede|vini[a-z]*\d|^\W*$/i.test(file.name.replace(/\.pdf$/i,''));
+  let nome=(brutto&&titolo) ? titolo : file.name.replace(/\.pdf$/i,'').replace(/schede?\s*tecnic[ah]e?|scheda|technical\s*sheet|data\s*sheet|\b(ita|eng|en|it)\b/gi,' ').replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim();
+  nome=nome.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+  return {nome: nome||'Vino da scheda'};
+}
+let PDFJS=null;
+async function skPdf(){
+  if(PDFJS) return PDFJS;
+  PDFJS=await import(new URL('lib/pdf.min.mjs', location.href).href);
+  PDFJS.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.mjs', location.href).href;
+  return PDFJS;
+}
+function barraDi(id,f){ const b=$(id); if(!b) return; if(f==null){ b.style.display='none'; b.firstElementChild.style.width='0'; return; } b.style.display='block'; b.firstElementChild.style.width=Math.min(100,f)+'%'; }
+async function skTesto(file,avanza,maxPag){
+  const lib=await skPdf();
+  const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()), isEvalSupported:false}).promise;
+  let t='';
+  const np=Math.min(doc.numPages,maxPag||6);
+  for(let p=1;p<=np;p++){
+    if(avanza) avanza(p-1,np);
+    const c=await (await doc.getPage(p)).getTextContent();
+    t+=c.items.map(it=>(it.str||'')+(it.hasEOL?'\n':' ')).join('')+'\n';
+  }
+  return t;
+}
+// Ogni nuovo caricamento (sito, schede, brochure) SOSTITUISCE i vini di prima: niente avanzi di prodotti vecchi.
+function sostituisciVini(nuovi){
+  cfg.wines=nuovi; AN=null; save('mv_an',null); WAPERTI.clear();
+  $('anastatus').textContent=''; renderAnalysis(); saveCfg(); renderWines(); render();
+}
+$('skfile').addEventListener('change', async ()=>{
+  const files=[...$('skfile').files].slice(0,30), st=$('skstatus'); $('skfile').value='';
+  if(!files.length) return;
+  if(location.protocol==='file:'){ st.textContent='Per leggere i PDF apri la pagina da internet, non da file.'; return; }
+  st.textContent='Leggo '+files.length+(files.length===1?' scheda...':' schede...'); barraDi('skprog',2);
+  const righe=[], nuovi=[], usati=new Set();
+  for(let fi=0;fi<files.length;fi++){ const f=files[fi]; barraDi('skprog',(fi/files.length)*95); st.textContent='Leggo la scheda '+(fi+1)+' di '+files.length+': '+f.name.slice(0,40)+'...';
+    if(f.size>15e6){ righe.push(`<li><b>${esc(f.name)}</b>: troppo grande (oltre 15 MB)</li>`); continue; }
+    try{
+      const testo=await skTesto(f,(p,np)=>barraDi('skprog',((fi+p/np)/files.length)*95));
+      if(testo.replace(/\s/g,'').length<60){ righe.push(`<li><b>${esc(f.name)}</b>: è un'immagine, non contiene testo da leggere. Segna gli abbinamenti con i pulsanti.</li>`); continue; }
+      const c=skCampi(testo), stile=skStile(testo,c.uva), dove=skNome(f,testo);
+      let w; if(dove.i!=null){ w=Object.assign({},cfg.wines[dove.i]); delete w.uva; delete w.abb; delete w.gradazione; delete w.servizio; if(!usati.has('i'+dove.i)){ usati.add('i'+dove.i); nuovi.push(w); } else w=nuovi.find(x=>x.name===w.name)||w; }
+      else { const k=norm(dove.nome); w=nuovi.find(x=>norm(x.name)===k); if(!w){ w={name:dove.nome, style:stile||'rosso_strutt'}; nuovi.push(w); } }
+      const fatto=[];
+      if(c.uva){ w.uva=c.uva.replace(/[.;].*$/,'').slice(0,60); fatto.push('vitigno'); }
+      if(c.abb){ w.abb=c.abb.replace(/^ideale per accompagnare\s*/i,'').replace(/\.$/,''); fatto.push('abbinamenti'); }
+      if(stile && dove.i!=null && stile!==w.style){ w.style=stile; fatto.push('stile'); } else if(stile && dove.i==null) fatto.push('stile');
+      if(c.gradazione){ w.gradazione=c.gradazione; fatto.push('gradazione'); }
+      if(c.servizio){ w.servizio=c.servizio; }
+      righe.push(`<li><b>${esc(w.name)}</b>${dove.i==null?' (vino nuovo)':''}: ${fatto.length?'letti '+esc(fatto.join(', ')):'nessun campo riconosciuto'}${c.abb?' · <span class="small">«'+esc(w.abb.slice(0,90))+(w.abb.length>90?'…':'')+'»</span>':''}</li>`);
+    }catch(e){ righe.push(`<li><b>${esc(f.name)}</b>: non riesco ad aprirlo (${esc(String(e.message||e).slice(0,60))})</li>`); }
+  }
+  barraDi('skprog',100); setTimeout(()=>barraDi('skprog',null),700);
+  if(nuovi.length) sostituisciVini(nuovi);
+  st.innerHTML='<b>Schede lette.</b>'+(nuovi.length?' I vini di prima sono stati sostituiti con questi.':' Nessun vino letto: ho lasciato l\'elenco com\'era.')+' Controlla vitigni, stili e abbinamenti qui sotto: la lettura è automatica e può sbagliare.<ul style="margin:6px 0 0 18px;padding:0">'+righe.join('')+'</ul>';
+});
+
+// ---- brochure / listino: cerco i vini come blocchi «NOME DEL VINO» + descrizione
+const BR_GENERICO=/(nostr[aei]|chi siamo|storia|contatti|territorio|listino|catalogo|brochure|cantina|azienda|our |about|index|indice|ordin|prezzi|vini$|wines$|la collezione|gamma)/i;
+const BR_DENOM=/\b(igp|igt|doc|docg|dop|rosso|bianco|rosato|spumante|brut|vino|annata|vendemmia|riserva|puglia|toscana|piemonte|veneto|sicilia|sardegna|campania|lazio|marche|abruzzo|umbria|lombardia|friuli|trentino|calabria|basilicata|molise|liguria|emilia)\b|\b(19|20)\d\d\b/i;
+function brCandidato(r){
+  if(r.length<3||r.length>42||/[@€]|www|http|\d{3,}|[.:;]$/.test(r)) return false;
+  if(SK_LAB.test(r.replace(/[’']/g,' '))||BR_GENERICO.test(r)) return false;
+  const l=r.replace(/[^A-Za-zÀ-ú]/g,''); if(l.length<3) return false;
+  const maius=l.replace(/[^A-ZÀ-Ú]/g,'').length/l.length, parole=r.split(/\s+/);
+  return maius>=.6 || (parole.length<=5 && parole.every(w=>/^[A-ZÀ-Ú0-9'"«]/.test(w)||/^(di|del|della|de|da|e|d'|la|il|dei)$/i.test(w)));
+}
+function brVini(testo){
+  const righe=skPulisci(testo).split('\n').map(x=>x.replace(/[ \t\u00a0]+/g,' ').trim()).filter(Boolean);
+  const teste=[]; let prec=false;
+  righe.forEach((r,i)=>{ const c=brCandidato(r); if(c && !(prec && BR_DENOM.test(r))) teste.push(i); prec=c; });
+  const out=[], visti=new Set();
+  teste.forEach((i,k)=>{
+    const fine=k+1<teste.length?teste[k+1]:righe.length, blocco=righe.slice(i+1,fine).join('\n');
+    const b=blocco;
+    if(b.replace(/\s/g,'').length<50) return;
+    const c=skCampi(b), stile=skStile(b,c.uva);
+    if(!(c.uva||c.abb||c.gradazione||stile)) return;
+    let nome=righe[i].replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s'"«(])(\p{L})/gu,(m,a,b2)=>a+b2.toUpperCase());
+    const key=norm(nome); if(visti.has(key)) return; visti.add(key);
+    out.push({name:nome, style:stile||'rosso_strutt', uva:c.uva.replace(/[.;].*$/,'').slice(0,60), abb:(c.abb||'').replace(/\.$/,''), gradazione:c.gradazione, servizio:c.servizio, _stile:!!stile});
+  });
+  return out.slice(0,40);
+}
+let BR_FILE=null;
+$('brfile').addEventListener('change',()=>{ BR_FILE=$('brfile').files[0]||null; $('brnome').textContent=BR_FILE?BR_FILE.name.slice(0,40):''; $('branal').disabled=!BR_FILE; $('brstatus').textContent=''; });
+$('branal').addEventListener('click', async ()=>{
+  const st=$('brstatus'), b=$('branal'), f=BR_FILE; if(!f) return;
+  if(location.protocol==='file:'){ st.textContent='Per leggere i PDF apri la pagina da internet, non da file.'; return; }
+  if(f.size>25e6){ st.textContent='Il file è troppo grande (oltre 25 MB).'; return; }
+  b.disabled=true; st.textContent='Leggo la brochure...'; barraDi('brprog',3);
+  try{
+    const testo=await skTesto(f,(p,np)=>{ barraDi('brprog',3+(p/np)*85); st.textContent='Leggo la brochure: pagina '+(p+1)+' di '+np+'...'; },30);
+    barraDi('brprog',92);
+    if(testo.replace(/\s/g,'').length<80){ st.textContent='Questa brochure è fatta di immagini: non c\'è testo da leggere. Aggiungi i vini a mano o usa le schede tecniche.'; }
+    else{
+      const vini=brVini(testo);
+      if(!vini.length) st.textContent='Non ho riconosciuto vini in questa brochure: ho lasciato l\'elenco com\'era. Prova con le schede tecniche o aggiungili a mano.';
+      else{
+        sostituisciVini(vini.map(v=>{ const w={name:v.name,style:v.style}; ['uva','abb','gradazione','servizio'].forEach(k=>{ if(v[k]) w[k]=v[k]; }); return w; }));
+        st.innerHTML='<b>Brochure letta.</b> Ho trovato '+vini.length+(vini.length===1?' vino':' vini')+' e ho sostituito quelli di prima. Controlla nomi, stili e abbinamenti qui sopra: la lettura è automatica e può sbagliare.<ul style="margin:6px 0 0 18px;padding:0">'+vini.map(v=>`<li><b>${esc(v.name)}</b>${v._stile?'':' · stile da controllare'}${v.uva?' · '+esc(v.uva):''}</li>`).join('')+'</ul>';
+      }
+    }
+  }catch(e){ st.textContent='Non riesco ad aprire la brochure ('+String(e.message||e).slice(0,60)+').'; }
+  barraDi('brprog',100); setTimeout(()=>barraDi('brprog',null),700); b.disabled=false;
+});
+
+// ---- analisi del sito della cantina (dati/cantina.js, creato da analizza_sito.py)
+let AN = load('mv_an', null);
+const SIGLABEL = {bio:'biologico', naturale:'vini naturali', enoturismo:'visite e degustazioni', eventi:'eventi e matrimoni',
+  regali:'regali e bomboniere', export:'esportazione', shop:'shop online', premi:'premi e guide', sostenibile:'sostenibilità', famiglia:'azienda di famiglia'};
+const shortName = n => { const p=String(n).split(/\s[–—-]\s/)[0].trim(); return p.length>=3 ? p : n; };
+$('siteurl').value = (AN&&AN.url)||'';
+function renderAnalysis(){
+  const box=$('anaresult');
+  if(!AN){ box.innerHTML=''; return; }
+  const pr=AN.prezzi||{}, n=(AN.vini||[]).length;
+  box.innerHTML=`<div class="small" style="margin-top:8px">${n?`Letti <b>${n} vini</b> da ${esc(AN.nome||AN.url)}${pr.n?` · prezzi da ${pr.min.toFixed(0)} a ${pr.max.toFixed(0)} €`:''}. Controlla qui sotto: la lettura è automatica e può sbagliare un nome o uno stile.`:'Non ho trovato i vini sul sito: aggiungili a mano qui sotto.'}</div>`;
+}
+const SAMPLE_MSG = [
+  ['Ristorante di pesce','ristorante','seafood restaurant'],
+  ['Braceria o ristorante di carne','ristorante','steakhouse'],
+  ['Pizzeria','ristorante','pizza restaurant'],
+  ['Trattoria o cucina tradizionale','ristorante','italian restaurant'],
+  ['Enoteca','enoteca','wine store'],
+  ['Wine bar','winebar','wine bar'],
+  ['Hotel o agriturismo','hotel',''],
+  ['Catering ed eventi','catering',''],
+  ['Bottega del gusto o gastronomia','bottega','delicatessen'],
+  ['Distributore o grossista','distributore','wholesaler'],
+  ['E-commerce di vino','ecommerce','online'],
+  ['Importatore all\'estero','importatore','importer']
+];
+function renderSampleMsgs(){
+  const box=$('anamsg'), ctx=$('msgctx'); if(!box||!ctx) return;
+  const scelti=[...document.querySelectorAll('#types input:checked')].map(i=>i.value);
+  // distanza tra la tua sede e il comune scelto: decide se si passa di persona o si spedisce
+  const sd=(typeof sede==='function')?sede():null;
+  const dest=(typeof selComune!=='undefined')?selComune:null;
+  const km=(sd&&dest)?Math.round(dist(sd[3],sd[4],dest[3],dest[4])):null;
+  if(km==null){
+    ctx.textContent = !sd ? 'Scrivi dove si trova la tua cantina (punto 1) e scegli dove vuoi cercare: ti dico se conviene passare di persona o spedire.'
+                          : 'Scegli dove vuoi cercare: ti dico se conviene passare di persona o spedire.';
+  }else{
+    ctx.innerHTML = km>FAR_KM
+      ? `<b>${esc(dest[0])} è a ${km} km dalla tua sede: è lontano.</b> Nei messaggi propongo di <b>spedire una bottiglia</b> e di sentirsi per telefono.`
+      : `<b>${esc(dest[0])} è a ${km} km dalla tua sede: è vicino.</b> Nei messaggi propongo di <b>passare di persona</b> con una bottiglia.`;
+  }
+  $('bnear').textContent = (km!=null && km<=FAR_KM) ? 'in uso per '+dest[0] : '';
+  $('bfar').textContent  = (km!=null && km>FAR_KM)  ? 'in uso per '+dest[0] : '';
+  $('tpl').closest('label').classList.toggle('use', km!=null && km<=FAR_KM);
+  $('tplFar').closest('label').classList.toggle('use', km!=null && km>FAR_KM);
+  box._msgs=[]; const camp=[];
+  const lista=SAMPLE_MSG.filter(m=>scelti.includes(m[1]));
+  box.innerHTML=lista.map(m=>{
+    const id='camp:'+m[1]+':'+m[2]+':'+(km==null?'':km);
+    const l=CAMP_CACHE[id]||(CAMP_CACHE[id]={id,type:m[1],nome:'[nome del locale]',cucina:m[2],ptxt:m[2]+' [nome del locale]',kmSede:km});
+    camp.push(l);
+    const txt=msgFor(l); box._msgs.push(txt);
+    return `<div class="msgbox"><b>${esc(m[0])}</b>
+      <div class="t">${esc(txt)}</div>
+      <button class="ghost" data-copymsg="${box._msgs.length-1}" style="padding:6px 12px">Copia il messaggio</button></div>`;
+  }).join('')||'<div class="small">Scegli almeno un tipo di locale.</div>';
+  CAMPIONI=camp;
+  if(typeof pianifica==='function' && camp.some(l=>!DET[l.id])) pianifica();
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copymsg]'); if(!b) return;
+  const t=$('anamsg')._msgs[+b.dataset.copymsg];
+  try{ await navigator.clipboard.writeText(t); b.textContent='Copiato'; }catch(err){ b.textContent='Copia a mano dal riquadro'; }
+  setTimeout(()=>b.textContent='Copia il messaggio',2500);
+});
+function applyAnalysis(){
+  cfg.cantina=AN.nome||''; cfg.territorio=AN.territorio||''; WAPERTI.clear();
+  cfg.wines=(AN.vini||[]).filter(v=>v.sicuro!==false).map(v=>({name:shortName(v.name),style:v.style,uva:v.uva||'',abb:v.abb||'',prezzo:v.prezzo_locali||''}));
+  saveCfg(); $('cantina').value=cfg.cantina; $('territorio').value=cfg.territorio; renderWines(); render();
+}
+function applyTypes(){
+  const t=((AN.suggerimenti||{}).tipi)||[];
+  document.querySelectorAll('#types input').forEach(i=>i.checked=t.includes(i.value));
+}
+renderAnalysis();
+$('esempio').onclick=e=>{ e.preventDefault();
+  if(window.MV_CANTINA){ AN=window.MV_CANTINA; save('mv_an',AN); $('siteurl').value=AN.url||''; applyAnalysis(); applyTypes(); pickComuneByName(AN.territorio); renderAnalysis(); $('anastatus').textContent='Questa è una cantina di esempio: sostituisci i dati con i tuoi.'; }
+};
+
+// ---- dati: tutta l'Italia (dati/, creati da estrai_italia.py)
+const META = window.MV_META || null, COMUNI = window.MV_COMUNI || [];
+const T2K = {e:'enoteca', b:'winebar', r:'ristorante', h:'hotel', c:'catering', g:'regali', d:'distributore', o:'bottega', w:'ecommerce'};   // l = lidi e tempo libero: tolti dalla ricerca (restano nei dati)
+let selComune = null;
+(function(){
+  if(META&&COMUNI.length) return;
+  $('datawarn').innerHTML = location.protocol==='data:'
+    ? '<b>Questa è solo un\'anteprima e non vede i dati.</b> Apri <b>index.html</b> dal Finder con doppio clic, oppure avvia <b>Avvia.command</b>.'
+    : 'Non trovo i dati: serve la cartella <b>dati</b> accanto a index.html. Per riscaricarli: <code>.venv/bin/python estrai_italia.py</code> (vedi LEGGIMI.md).';
+})();
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const comuneLabel = c => c[0]+(c[1]?' ('+c[1]+')':'');
+function suggest(q){
+  q=norm(q.trim()); if(q.length<2) return [];
+  const starts=[], has=[];
+  for(const c of COMUNI){            // già ordinati per popolazione: i più grandi per primi
+    const n=norm(c[0]);
+    if(n.startsWith(q)) starts.push(c); else if(has.length<12 && n.includes(q)) has.push(c);
+    if(starts.length>=12) break;
+  }
+  return starts.concat(has).slice(0,12);
+}
+function showSugg(){
+  const list=suggest($('comune').value), box=$('sugg');
+  if(!list.length){ box.style.display='none'; return; }
+  box.innerHTML=list.map((c,i)=>`<div data-i="${i}"><b>${esc(c[0])}</b> <span class="small">${esc(c[1]?c[1]+', ':'')}${esc(c[2])}</span></div>`).join('');
+  box.style.display='block';
+  box._list=list;
+}
+function pickComune(c){ selComune=c; $('comune').value=comuneLabel(c); $('sugg').style.display='none'; renderSampleMsgs(); }
+$('comune').addEventListener('input',()=>{selComune=null; $('comune').style.outline=''; showSugg(); renderSampleMsgs();});
+$('types').addEventListener('change',()=>renderSampleMsgs());
+$('comune').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ const l=$('sugg')._list; if($('sugg').style.display!=='none'&&l&&l.length&&!selComune) pickComune(l[0]); $('go').click(); }
+});
+$('sugg').addEventListener('mousedown',e=>{
+  const d=e.target.closest('[data-i]'); if(d){ e.preventDefault(); pickComune($('sugg')._list[+d.dataset.i]); }
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('#comune')&&!e.target.closest('#sugg')) $('sugg').style.display='none'; });
+
+function telEstero(t,paese){      // +32/+31/+49 sempre davanti: senza prefisso il numero sembrerebbe italiano
+  t=String(t||'').trim(); if(!t) return '';
+  const pre={BE:'32',NL:'31',DE:'49'}[paese]; if(!pre) return t;
+  let d=t.replace(/[^\d+]/g,'');
+  if(d.startsWith('+')) return d;
+  if(d.startsWith('00')) return '+'+d.slice(2);
+  if(d.startsWith('0')) return '+'+pre+d.slice(1);
+  return d.startsWith(pre)?'+'+d:'+'+pre+d;
+}
+function loadTile(key){
+  return new Promise(res=>{
+    if(window.MV_T&&window.MV_T[key]) return res(window.MV_T[key]);
+    const sc=document.createElement('script'); sc.src='dati/t/'+key+'.js';
+    sc.onload=()=>res((window.MV_T&&window.MV_T[key])||[]);
+    sc.onerror=()=>res([]);
+    document.head.appendChild(sc);
+  });
+}
+async function cercaNeiDati(g,R,sel){
+  if(!META) throw new Error('non trovo i dati');
+  const T=META.tile, have=new Set(META.tiles), keys=[];
+  if(g){      // senza comune (solo importatori esteri) non servono le tessere dei locali italiani
+    const dLat=R/111000, dLon=R/(111000*Math.cos(g.lat*Math.PI/180));
+    for(let ix=Math.floor((g.lon-dLon)/T); ix<=Math.floor((g.lon+dLon)/T); ix++)
+      for(let iy=Math.floor((g.lat-dLat)/T); iy<=Math.floor((g.lat+dLat)/T); iy++){
+        const k=ix+'_'+iy; if(have.has(k)) keys.push(k);
+      }
+    $('status').textContent='Leggo i dati di quel comune...';
+  }
+  const parts=await Promise.all(keys.map(loadTile)), out=[];
+  // i negozi di vino online vendono in tutta Italia: li prendo tutti, a qualsiasi distanza dal comune
+  if(sel.includes('ecommerce')) parts.push((window.MV_ECOMMERCE||[]).map(o=>Object.assign(o.slice(),{_naz:1})));
+  if(sel.includes('importatore')){    // importatori esteri: righe [id,nome,paese,tipo,tel,sito,email,social,indirizzo,lat,lon], dati/importatori.js
+    const paesi=new Set([...document.querySelectorAll('#paesi input:checked')].map(i=>i.value));
+    for(const o of (window.MV_IMPORT||[])) if(paesi.has(o[2]))
+      out.push({_id:'i'+o[0],_k:'importatore',_paese:o[2],_vi:o[11]||'',_vnota:o[12]||'',lat:o[9],lon:o[10],_addr:o[8],_soc:o[7],
+        tags:{name:o[1],phone:telEstero(o[4],o[2]),website:o[5],email:o[6],cuisine:o[3]}});
+  }
+  for(const arr of parts) for(const o of arr){
+    const k=T2K[o[2]]; if(!sel.includes(k)) continue;
+    if(!o._naz && dist(g.lat,g.lon,o[9],o[10])*1000>R) continue;
+    out.push({_id:'o'+o[0],_k:k,lat:o[9],lon:o[10],_addr:o[8],_soc:o[7],
+      tags:{name:o[1],phone:o[4],website:o[5],email:o[6],cuisine:o[3]}});
+  }
+  return out;
+}
+
+
+// ---- pulsante "Leggi il mio sito"
+async function chiediAnalisi(u){
+  const vie=['/api/analizza','/.netlify/functions/analizza'];   // server locale (avvia.py) oppure funzione online
+  for(const v of vie){
+    let r; try{ r=await fetch(v+'?url='+encodeURIComponent(u)); }catch(e){ continue; }
+    let j; try{ j=await r.json(); }catch(e){ continue; }
+    if(!r.ok) throw new Error(j.errore||('errore '+r.status));
+    return j;
+  }
+  throw new Error('NOSERVER');
+}
+$('anago').onclick = async ()=>{
+  const u=$('siteurl').value.trim(), st=$('anastatus'), b=$('anago');
+  if(!u){ st.textContent='Scrivi prima l\'indirizzo del tuo sito.'; return; }
+  b.disabled=true; st.textContent='Sto leggendo il tuo sito. Ci vogliono circa 20 secondi.';
+  const pg=$('anaprog'), pi=pg.firstElementChild, t0=Date.now(); pg.style.display='block'; pi.style.width='3%';
+  const tm=setInterval(()=>{ pi.style.width=Math.min(92,100*(1-Math.exp(-(Date.now()-t0)/12000)))+'%'; },300);   // sale piano e rallenta: non sappiamo quanto manca
+  try{
+    AN = await chiediAnalisi(u);
+    save('mv_an',AN);
+    applyAnalysis(); applyTypes(); pickComuneByName(AN.territorio);
+    renderAnalysis();
+    st.textContent='Fatto. Ho compilato cantina, vini e tipi di locale, e preparato i tuoi messaggi. Controlla i vini qui sotto.';
+  }catch(e){
+    st.textContent = e.message==='NOSERVER'
+      ? 'Qui online non si leggono i siti: scrivi nome e vini a mano, oppure carica le schede tecniche (PDF).'
+      : 'Non ci sono riuscito: '+e.message;
+  }
+  clearInterval(tm); pi.style.width='100%'; setTimeout(()=>{ pg.style.display='none'; pi.style.width='0'; },500);
+  b.disabled=false;
+};
+
+function pickComuneByName(label){
+  const n=norm(String(label||'').split('(')[0].trim());
+  const c=n && COMUNI.find(c=>norm(c[0])===n);
+  if(c) pickComune(c);
+}
+// primo avvio (memoria vuota): compilo dalla cantina di esempio. Si esegue in fondo allo script,
+// quando tutte le variabili usate da render() esistono già.
+function primoAvvio(){
+  if(AN && !cfg.cantina && !cfg.territorio && !cfg.wines.some(w=>w.name.trim())){
+    applyAnalysis(); applyTypes(); pickComuneByName(AN.territorio); renderAnalysis();
+  }
+}
+
+// ---- ricerca
+function dist(a,b,c,d){
+  const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);
+  const h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+$('go').onclick = async ()=>{
+  const stop=(msg,campo)=>{
+    $('status').textContent=msg; emptyMsg=msg;
+    leads={};   // l'elenco si svuota: niente risultati vecchi
+    if(campo){ $('comune').style.outline='2px solid var(--wine)'; $('comune').focus(); }
+    render();
+  };
+  $('comune').style.outline='';
+  const sel = [...document.querySelectorAll('#types input:checked')].map(i=>i.value);
+  if(!META||!COMUNI.length){ return stop(location.protocol==='data:'?'Questa è solo un\'anteprima senza dati: apri index.html dal Finder con doppio clic o usa Avvia.command.':'Non trovo i dati: serve la cartella dati accanto a index.html.'); }
+  const scritto=$('comune').value.trim();
+  let sc = (selComune && $('comune').value===comuneLabel(selComune)) ? selComune : (suggest($('comune').value)[0]||null);
+  if(!sc && !scritto && cfg.territorio){      // campo vuoto: uso il comune della cantina, se lo conosco
+    const n=norm(cfg.territorio.split('(')[0].trim()); sc=COMUNI.find(c=>norm(c[0])===n)||null;
+  }
+  const soloEsteri = sel.length>0 && sel.every(k=>k==='importatore');     // gli importatori esteri si cercano per paese, non per comune
+  if(!sc && !soloEsteri) return stop(scritto ? 'Non trovo il comune «'+scritto.slice(0,40)+(scritto.length>40?'…':'')+'». Scrivi almeno due lettere e scegli dall\'elenco che compare.' : 'Scrivi il nome di un comune (per esempio Foggia), scegli dall\'elenco e premi «'+TXT.bGo+'».', true);
+  if(!sel.length) return stop('Scegli almeno un tipo di locale.');
+  const R = Math.min(30,Math.max(1,+$('radius').value||10))*1000;
+  $('go').disabled=true;
+  CERCATO=true; MOSTRA=30; leads={}; render();   // svuota l'elenco: mostra solo i risultati di questa ricerca
+  try{
+    if(sc && !selComune) pickComune(sc);
+    const g = sc ? {lat:sc[3], lon:sc[4], name:sc[0]} : null;
+    $('status').textContent= g ? 'Cerco i locali intorno a '+g.name+'...' : 'Cerco gli importatori...';
+    if(!sel.includes('importatore') && !g) return stop('Scegli un comune.',true);
+    const elements = await cercaNeiDati(g,R,sel);
+    let tot=0;
+    for(const el of elements){
+      const t=el.tags||{}; const type=el._k; if(!type) continue;
+      const lat=el.lat, lon=el.lon; if(lat==null) continue;
+      const id=el._id; tot++;
+      const lead={
+        id, nome:String(t.name||'').slice(0,120), type, addr:String(el._addr||'').slice(0,200), soc:urlSicuro(el._soc),
+        cucina:(t.cuisine||'').replace(/_/g,' '), ptxt:((t.cuisine||'')+' '+(t.name||'')).replace(/_/g,' '),
+        phone:telSicuro(t.phone), email:mailSicura(t.email),
+        web:urlSicuro(t.website), ig:'',
+        lat, lon, km:g&&type!=='importatore'?Math.round(dist(g.lat,g.lon,lat,lon)*10)/10:null,
+        paese:el._paese||'', vi:el._vi||'', vnota:String(el._vnota||'').slice(0,160), ric:el._paese?PAESI[el._paese]:(g?g.name:'')
+      };
+      lead.kmSede=kmSede(lead);
+      leads[id]=lead;
+    }
+    { // doppioni: lo stesso locale registrato più volte nei dati (anche con coordinate sbagliate di qualche km)
+      // stesso nome + almeno una prova in comune (entro 1 km, stesso telefono, email, sito o indirizzo) = un solo locale.
+      // Tengo la scheda con più contatti e le aggiungo quelli che mancano; sedi = stesso nome senza prove in comune.
+      const nk=l=>norm(l.nome).replace(/[^a-z0-9]+/g,'');
+      const tk=l=>{ const d=(l.phone||'').replace(/\D/g,'').replace(/^(00)?39(?=\d{8,})/,''); return d.length>=6?d:''; };
+      const hk=l=>hostDi(l.web), mk=l=>(l.email||'').toLowerCase();
+      const ak=l=>norm(l.addr||'').replace(/\b(km|snc|n|nr|civico)\b/g,' ').replace(/[^a-z]+/g,'');     // via e città, senza numeri: «Via Camporeale, Km 2/200, Foggia» = «VIA CAMPOREALE 2, FOGGIA»
+      const stesso=(a,b)=>dist(a.lat,a.lon,b.lat,b.lon)<=1 || (tk(a)&&tk(a)===tk(b)) || (mk(a)&&mk(a)===mk(b)) || (hk(a)&&hk(a)===hk(b)) || (ak(a).length>=8&&ak(a)===ak(b));
+      const punti=l=>(l.phone?2:0)+(l.email?2:0)+(l.web?1:0)+(l.soc?1:0);
+      const gruppi={}; Object.values(leads).forEach(l=>{ const k=nk(l); if(k) (gruppi[k]=gruppi[k]||[]).push(l); });
+      let doppi=0;
+      Object.values(gruppi).forEach(g=>{
+        const tenuti=[];
+        g.sort((a,b)=>punti(b)-punti(a)).forEach(l=>{
+          const t=tenuti.find(t=>stesso(t,l));
+          if(t){ ['phone','email','web','soc','addr','cucina'].forEach(c=>{ if(!t[c]&&l[c]) t[c]=l[c]; }); delete leads[l.id]; doppi++; }
+          else tenuti.push(l);
+        });
+        tenuti.forEach(l=>{ l.sedi=tenuti.length; });
+      });
+      // stesso telefono a meno di 2 km con nomi diversi (es. «Ristorante Marino» e «Marino»): stesso locale
+      const perTel={}; Object.values(leads).forEach(l=>{ const t=tk(l); if(t) (perTel[t]=perTel[t]||[]).push(l); });
+      Object.values(perTel).forEach(g=>{ if(g.length<2||g.length>3) return;      // tanti locali con lo stesso numero = centralino di una catena: non li unisco
+        g.sort((a,b)=>punti(b)-punti(a)); const t=g[0];
+        g.slice(1).forEach(l=>{ if(leads[l.id] && dist(t.lat,t.lon,l.lat,l.lon)<=2){ ['email','web','soc','addr','cucina'].forEach(c=>{ if(!t[c]&&l[c]) t[c]=l[c]; }); delete leads[l.id]; doppi++; } });
+      });
+      tot-=doppi;
+      // senza telefono né email non si può contattare: fuori dall'elenco
+      let senza=0; Object.values(leads).forEach(l=>{ if(!l.phone&&!l.email){ delete leads[l.id]; senza++; } });
+      tot-=senza; SENZA_CONTATTI=senza;
+      let fast=0; Object.values(leads).forEach(l=>{ if(l.type!=='importatore'&&fastFood(l)){ delete leads[l.id]; fast++; } });
+      tot-=fast; FAST_TOLTI=fast;
+    }
+    $('status').textContent= tot
+      ? (()=>{ const ne=Object.values(leads).filter(l=>l.type==='ecommerce').length, ni=Object.values(leads).filter(l=>l.type==='importatore').length, nl=tot-ne-ni;
+          const pz=[nl?`${nl} locali vicino a ${g?g.name:'te'}`:'', ne?`${ne} negozi di vino online in tutta Italia`:'', ni?`${ni} importatori esteri`:''].filter(Boolean);
+          return 'Ho trovato '+pz.join(' e ')+'.'; })()+([SENZA_CONTATTI?SENZA_CONTATTI+' senza telefono né email':'', FAST_TOLTI?FAST_TOLTI+' fast food e simili':''].filter(Boolean).length?' Ne ho tolti '+[SENZA_CONTATTI?SENZA_CONTATTI+' senza telefono né email':'', FAST_TOLTI?FAST_TOLTI+' fast food e simili':''].filter(Boolean).join(' e ')+'.':'')
+      : 'Nessun locale trovato: prova ad aumentare i km o a scegliere altri tipi di locale.';
+    emptyMsg = g ? 'Nessun locale entro '+(R/1000)+' km da '+g.name+' con i tipi scelti. Aumenta i km (massimo 30), scegli più tipi di locale o prova un comune più grande.' : 'Nessun importatore trovato con i paesi scelti.';
+    autoGiro++; $('autositi').textContent=''; progres(0,0); AUTO_PRONTO=!!tot;      // a punteggi arrivati leggo i siti dei primi
+    render();
+    if(tot) $('risultati').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    $('status').textContent='Qualcosa non ha funzionato: '+e.message+'.'; emptyMsg='Qualcosa non ha funzionato: '+e.message+'.'; render();
+  }
+  $('go').disabled=false;
+};
+
+// ---- contatti
+function phoneDigits(p){
+  let d=String(p).replace(/[^\d+]/g,'');
+  if(d.startsWith('+')) d=d.slice(1); else if(d.startsWith('00')) d=d.slice(2);
+  else if(d.startsWith('3')&&d.length>=9&&d.length<=10) d='39'+d;
+  return d;
+}
+function isMobileIT(d){return /^393\d{8,9}$/.test(d)}
+// 0 = WhatsApp, 1 = email, 2 = solo telefono, 3 = nessun contatto
+function etichettaLink(u){ const h=hostDi(u);
+  return /(^|\.)instagram\.com$|^instagr\.am$/.test(h)?'Instagram' : /(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(h)?'Facebook' : /(^|\.)tiktok\.com$/.test(h)?'TikTok' : 'Sito'; }
+// fast food, piadinerie, rosticcerie, paninoteche, poke, friggitorie, street food, diner: non comprano vino in bottiglia dalle cantine. Fuori dalla ricerca (categoria dei dati o nome)
+const FAST_CAT = /^(fast food restaurant|doner kebab restaurant|burger restaurant|chicken restaurant|hot dog restaurant|fish and chips restaurant|taco restaurant|restaurant equipment and supply|piadina restaurant|poke restaurant|diner|sandwich shop|street food|food stand|food truck|food court)$/;
+const FAST_NOME = /\b(kebab|kebap|doner|döner|shawarma|mc ?donald'?s?|burger king|kfc|fast ?food|hot ?dog|fried chicken|piadin\w*|rosticc\w*|panin\w*|poke|poké|friggitori\w*|street ?food|diner)\b/i;
+function fastFood(l){ return FAST_CAT.test(l.cucina||'') || FAST_NOME.test(l.nome||''); }
+function canale(l){ const t=telSicuro(l.phone), d=t?phoneDigits(t):''; return d&&isMobileIT(d)?0 : mailSicura(l.email)?1 : t?2 : 3; }
+function chiSono(){
+  const c=(cfg.cantina||'').trim(), t=(cfg.territorio||'').trim();
+  return c ? (t ? c+', di '+t : c) : 'un produttore di vino';
+}
+// una frase vera su quel locale, ricavata da quello che il motore ha letto sul suo sito. Se non sa niente, non scrive niente.
+function spuntoDi(l){
+  const li=locInfo[l.id]; if(!li || !li.vivo) return '';
+  const mie=[...mieUve()], uvaComune=(li.uve||[]).find(u=>mie.some(m=>m&&(m.includes(u)||u.includes(m))));
+  const reg=miaRegione(), cap=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
+  let c='';
+  if(uvaComune) c='parlate di '+cap(uvaComune);
+  else if(reg && (li.regioni||[]).includes(reg) && /^[a-z ]+$/.test(reg)) c='parlate di vini della '+cap(reg);
+  else if(li.degust>0) c='parlate di degustazioni';
+  else if(li.naturali>0) c='parlate di vini naturali o biologici';
+  else if(li.sommelier>0) c='parlate di sommelier';
+  else if(li.vinoN>=10) c='date molto spazio al vino';
+  return c ? ' Sul vostro sito ho letto che '+c+'.' : '';
+}
+function msgFor(l){
+  const p = pairFor(l), names = myWines().map(w=>w.name.trim());
+  if(l.type==='importatore'){      // all'estero si scrive in inglese, con l'elenco dei vini e senza distanze
+    const c=(cfg.cantina||'').trim(), t=(cfg.territorio||'').trim().replace(/\s*\(.*\)$/,'');
+    const en = names.length>1 ? names.slice(0,-1).join(', ')+' and '+names[names.length-1] : (names[0]||'our wines');
+    return (cfg.tplImp||IMPORT_TPL).replace(/\{(\w+)\}/g,(m,k)=>({nome:l.nome, chiEn:c?(t?c+', a winery in '+t:c):'an Italian wine producer', vinoEn:en, cantina:c||'a small Italian winery'}[k]??m)).replace(/\s{2,}/g,' ');
+  }
+  const elenco = names.length>1 ? names.slice(0,-1).join(', ')+' e '+names[names.length-1] : (names[0]||'i nostri vini');
+  const lontano = l.kmSede!=null && l.kmSede>FAR_KM;
+  let tpl = (l.type==='ecommerce') ? ECOM_TPL : (l.type==='distributore') ? DIST_TPL                         // ai distributori scrivo un messaggio diverso
+          : lontano ? cfg.tplFar                                         // ai locali lontani propongo di spedire
+          : cfg.tpl;
+  if(!cfg.cantina.trim()) tpl=tpl.replace(/Siamo \{cantina\}, di \{territorio\}\./,'Siamo un produttore di vino.');
+  else if(!cfg.territorio.trim()) tpl=tpl.replace(/, di \{territorio\}/,'');
+  const val={abbinamento:p.pitch||'', spunto:spuntoDi(l), nome:l.nome, chi:chiSono(), cantina:cfg.cantina||'una cantina', territorio:cfg.territorio||'', vino:elenco};
+  // un solo passaggio: un nome di locale con {vino} o $& dentro resta testo, non viene riespanso
+  return tpl.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(val,k)?val[k]:m).replace(/\s{2,}/g,' ');
+}
+function sede(){                       // il comune della tua cantina, ricavato dal territorio che hai scritto
+  const t=(cfg.territorio||'').trim();
+  if(t!==_sedeKey){ _sedeKey=t; const n=norm(t.split(/[(,]/)[0].trim()); _sede=n?(COMUNI.find(c=>norm(c[0])===n)||null):null; }
+  return _sede;
+}
+function kmSede(l){ if(l.type==='ecommerce'||l.type==='importatore') return null;   // vende online: la distanza non conta
+  const s=sede(); return s?Math.round(dist(s[3],s[4],l.lat,l.lon)):null; }
+const IC={
+  wa:'<svg class="ic fill" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>',
+  mail:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/></svg>',
+  tel:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h3.500l1.500 4-2 1.500a11 11 0 0 0 6.500 6.500l1.500-2 4 1.500V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  map:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>'
+};
+function fmtTel(t){ if(/^\s*(\+|00)(?!39)/.test(String(t||''))) return String(t).trim();   // numeri esteri: non toccarli
+  let d=String(t||'').replace(/[^\d]/g,''); if(String(t||'').trim().startsWith('00')) d=d.replace(/^00/,'');
+  if(d.startsWith('39')&&d.length>=11) d=d.slice(2); else if(!(d.startsWith('3')||d.startsWith('0'))||d.length<6||d.length>11) return t;
+  return '+39 '+(d.startsWith('3')?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.slice(0,4)+' '+d.slice(4)); }
+function actions(l){
+  const out=[]; const m=msgFor(l);
+  const tel=telSicuro(l.phone), mail=mailSicura(l.email);
+  const d=tel?phoneDigits(tel):'';
+  // in ordine di priorità: WhatsApp, poi email, poi telefono; il primo disponibile è il pulsante principale
+  const wa=d && isMobileIT(d);
+  if(wa) out.push(`<a class="main" data-contatto="WhatsApp" data-lid="${esc(l.id)}" target="_blank" rel="noopener noreferrer" href="https://wa.me/${d}?text=${encodeURIComponent(m)}">${IC.wa}WhatsApp</a>`);
+  if(mail) out.push(`<a class="${wa?'':'main'}" data-contatto="Email" data-lid="${esc(l.id)}" href="mailto:${esc(mail)}?subject=${encodeURIComponent(l.type==='importatore'?'Italian wines for '+l.nome:'Un vino per '+l.nome)}&body=${encodeURIComponent(m)}">${IC.mail}Email</a>`);
+  if(tel) out.push(`<a class="${wa||mail?'':'main'}" data-contatto="Telefono" data-lid="${esc(l.id)}" href="tel:${esc(tel.replace(/[^\d+]/g,''))}">${IC.tel}Chiama</a>`);
+  return out.join('');
+}
+
+// ---- elenco
+
+// ============ AI WINE LEAD SCORING ============
+// Punteggio 0-100 per locale, personalizzato sui vini della cantina. Solo dati realmente disponibili:
+// categoria e contatti del locale (Overture Maps), vini/prezzi/sede della cantina (sito o inseriti a mano).
+// Carta dei vini, menu, coperti e fascia di prezzo del locale NON sono nei dati: restano "non valutabili"
+// e lasciano il profilo del locale "da completare", non abbassano il punteggio.
+const LS_NOMI = {A:'Piatti e vini che stanno bene insieme', B:'Carta dei vini del locale', C:'Fascia di prezzo', D:'Somiglia ai locali che comprano', E:'Distanza da te'};
+const LS_CLASSI = {hi:'Alta priorità', mid:'Buona opportunità', val:'Da valutare', low:'Bassa priorità'};
+const ESITI = ['Da contattare','Contattato','Ha risposto','Interessato','Ha chiesto il listino','Ha chiesto un assaggio','Primo ordine','Cliente','Non interessato'];
+let esiti = load('mv_esiti', {});
+let locInfo = load('mv_loc', {});     // cosa dice il sito del locale (letto una volta e ricordato)
+let verif = load('mv_ver', {});       // cosa hai verificato tu: carta dei vini, vini della tua regione, fascia
+let POS = {}, NPOS = 0;
+const APERTI = new Set();             // schede con "Perché questo punteggio" aperto
+function mieUve(){ const out=new Set(); ((AN&&AN.vini)||[]).forEach(v=>{ if(v.uva) out.add(norm(v.uva)); }); myWines().forEach(w=>{ if((w.uva||'').trim()) out.add(norm(w.uva.trim())); }); return out; }
+function miaRegione(){ const sd=sede(); return sd&&sd[2] ? norm(sd[2]) : ''; }
+function prezzoPubblico(){ return (AN && AN.prezzi && AN.prezzi.n && (AN.nome||'')===(cfg.cantina||'')) ? AN.prezzi.med : null; }
+function lsTocca(l){ l._v=(l._v||0)+1; }
+
+// ---- punteggio dal server: la pagina manda i dati, il server risponde con punteggio e abbinamento
+const PUNT_URL = ['/api/punteggio', 'https://vendiltuovino.netlify.app/api/punteggio'];
+function ctxPunteggio(){
+  return {wines:myWines().map(w=>({name:w.name.trim(), style:w.style, uva:(w.uva||'').trim(), prezzo:w.prezzo||null, abb:(w.abb||'').trim()})),
+    territorio:(cfg.territorio||'').trim(), regione:miaRegione(), uve:[...mieUve()], prezzoPubblico:prezzoPubblico(),
+    host:hostDi((AN&&AN.url)||$('siteurl').value), cantina:(cfg.cantina||'').trim()};
+}
+function hostDi(u){ return String(u||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/:?#]/)[0]; }
+function datiLocale(l){
+  const ve=siCli[l.id] ? {...(verif[l.id]||{}), cliente:'si'} : (verif[l.id]||null);
+  return {id:l.id, type:l.type, nome:l.nome, cucina:l.cucina, ptxt:l.ptxt, web:!!l.web, soc:!!l.soc, host:hostDi(l.web), phone:!!l.phone, email:!!l.email,
+    sedi:l.sedi||1, kmSede:l.kmSede, vi:l.vi||'', li:locInfo[l.id]||null, ve};
+}
+// nascosti: probabili produttori (lo dice il server) e locali che hai tolto tu ("Non è un cliente")
+function nomeChiave(n){ return norm(n).replace(/[^a-z0-9]+/g,''); }
+function nascosto(l){
+  if(noCli[l.id]) return 'tu';
+  const k=nomeChiave(l.nome); if(k.length>=5 && Object.values(noCli).some(x=>x.k===k)) return 'tu';
+  const r=PUNT[l.id]; return (r && r[4]===1) ? 'prod' : '';
+}
+// sul tuo Mac (Avvia.command) il punteggio si calcola qui, con il codice della cartella: niente internet e sempre l'ultima versione.
+// Online quel file non è pubblico (404): lì si usa il server.
+let PUNT_LOCALE = null;
+async function moduloLocale(){
+  if(PUNT_LOCALE!==null) return PUNT_LOCALE;
+  PUNT_LOCALE=false;
+  if(true){
+    try{ const m=await import('./netlify/functions/punteggio.mjs'); if(typeof m.calcola==='function') PUNT_LOCALE=m; }catch(e){}
+  }
+  return PUNT_LOCALE;
+}
+async function chiamaPunteggio(body){
+  const ml=await moduloLocale(); if(ml) return JSON.parse(JSON.stringify(ml.calcola(body)));
+  let ultimo='Per il punteggio serve la connessione a internet.';
+  for(const u of PUNT_URL){
+    let r; try{ r=await fetch(u,{method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)}); }catch(e){ continue; }
+    let j; try{ j=await r.json(); }catch(e){ continue; }        // il server locale (avvia.py) non lo calcola: passo a quello online
+    if(r.status===404||r.status===405) continue;
+    if(!r.ok){ ultimo=j.errore||('errore '+r.status); if(r.status===429) break; continue; }
+    return j;
+  }
+  throw new Error(ultimo);
+}
+function verDi(l){ return (l._v||0)+'|'+(l.kmSede==null?'':l.kmSede); }
+function daAggiornare(){
+  const key=JSON.stringify(ctxPunteggio());
+  const tutti=Object.values(leads).concat(CAMPIONI);
+  return {key, stale: key!==puntKey ? tutti : tutti.filter(l=>VER[l.id]!==verDi(l)),
+          vis: (key!==puntKey ? RIGHE : RIGHE.filter(l=>!DET[l.id]||VER[l.id]!==verDi(l))).concat(CAMPIONI.filter(l=>!DET[l.id]))};
+}
+function pianifica(){
+  const {key,stale,vis}=daAggiornare();
+  if(!stale.length && !vis.length) return;
+  const firma=key+'|'+stale.length+'|'+vis.length;
+  if(puntErr && firma===puntFirmaErr) return;        // dopo un errore non riprovo finché non cambia qualcosa
+  clearTimeout(puntTimer); puntTimer=setTimeout(sincronizza, 250);
+}
+async function sincronizza(){
+  if(puntInCorso){ puntAncora=true; return; }
+  puntInCorso=true;
+  const {key,stale,vis}=daAggiornare();
+  try{
+    if(key!==puntKey){ PUNT={}; DET={}; VER={}; puntKey=key; }
+    const ctx=JSON.parse(key);
+    const chiedi=async(lista, dett)=>{
+      for(let i=0;i<lista.length;i+=3000){
+        const pezzo=lista.slice(i,i+3000);
+        const j=await chiamaPunteggio({ctx, locali:pezzo.map(datiLocale), dettaglio:dett?pezzo.map(l=>l.id):pezzo.filter(l=>DET[l.id]||/^camp:/.test(l.id)).map(l=>l.id)});
+        if(JSON.stringify(ctxPunteggio())!==key) return false;      // nel frattempo hai cambiato i vini: ricomincio
+        pezzo.forEach(l=>{ if(j.r[l.id]){ PUNT[l.id]=j.r[l.id]; VER[l.id]=verDi(l); if(j.d[l.id]) DET[l.id]=j.d[l.id]; else delete DET[l.id]; } });
+      }
+      return true;
+    };
+    if(stale.length && !(await chiedi(stale,false))) puntAncora=true;
+    else{
+      // dettagli (perché, criticità, frase del messaggio) solo per le schede che vedi
+      render(true);
+      const mancano=RIGHE.filter(l=>!DET[l.id]).concat(CAMPIONI.filter(l=>!DET[l.id]));
+      if(mancano.length && !(await chiedi(mancano.slice(0,500),true))) puntAncora=true;
+      // punteggi arrivati dopo una nuova ricerca: ora leggo i siti dei primi (se non erano già in memoria)
+      else if(AUTO_PRONTO && Object.keys(PUNT).length>CAMPIONI.length){ AUTO_PRONTO=false; setTimeout(leggiSitiPrimi,0); }
+    }
+    puntErr='';
+  }catch(e){ puntErr=e.message; puntFirmaErr=key+'|'+stale.length+'|'+vis.length; }
+  puntInCorso=false;
+  render(true);
+  if(puntAncora){ puntAncora=false; pianifica(); }
+}
+// quanto sappiamo del locale (era "affidabilità"): non misura un errore, misura i dati disponibili
+function profiloLocale(ls){ if(!ls.dettaglio) return 'in calcolo'; return ls.conf>=70?'completo':ls.conf>=45?'buono':'da completare'; }
+var LS_ATTESA = {lead:null, classe:'low', compatibili:[], ind:{}, perche:[], manca:[], crit:[], conf:0, confLabel:'in calcolo', dettaglio:false};
+function leadScore(l){
+  const r=PUNT[l.id]; if(!r) return {...LS_ATTESA};
+  const w=myWines(), d=DET[l.id];
+  const base={lead:r[0], classe:r[1], compatibili:r[3].map(i=>w[i]&&w[i].name.trim()).filter(Boolean), stato:r[4]||0, prod:r[5]||'', catena:!!r[6]};
+  if(!d) return {...LS_ATTESA, ...base};
+  return {...base, dettaglio:true, fit:d.fit, conf:d.conf, confLabel:d.confLabel, ind:d.ind, perche:d.perche, manca:d.manca, crit:d.crit,
+    primo:w[d.primo]||null, pesi:d.pesi};
+}
+function pairFor(l){
+  const w=myWines(), d=DET[l.id], r=PUNT[l.id];
+  if(d) return {wine:w[d.pw]||null, why:d.why, pitch:d.pitch||''};
+  if(r) return {wine:w[r[2]]||null, why:'', pitch:''};
+  return {wine:null, why:puntErr?'punteggio non disponibile':'calcolo in corso', pitch:''};
+}
+function lsDettaglio(l,ls){
+  if(!ls.dettaglio) return `<details class="lsbox" data-dl="${esc(l.id)}"${APERTI.has(l.id)?' open':''}><summary>Perché questo punteggio</summary><div class="small">${puntErr?esc('Punteggio non disponibile: '+puntErr):'Sto calcolando...'}</div></details>`;
+  const riga=k=>`<div class="lsrow"><span>${LS_NOMI[k]} <span class="small">(peso ${Math.round((ls.pesi[k]||0)*100)}%)</span></span>${ls.ind[k]==null
+      ?'<span class="small" style="grid-column:2/4">non lo sappiamo ancora</span>'
+      :`<span class="lsbar"><i style="width:${ls.ind[k]}%"></i></span><b>${ls.ind[k]}/100</b>`}</div>`;
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  return `<details class="lsbox" data-dl="${esc(l.id)}"${APERTI.has(l.id)?' open':''}><summary>Perché questo punteggio</summary>
+    <div class="lsgrid">
+      <div><span class="small">Quanto è adatto ai tuoi vini</span><b>${ls.fit==null?'n.d.':ls.fit+'/100'}</b></div>
+      <div><span class="small">Quanto conviene contattarlo</span><b>${ls.lead}/100</b></div>
+    </div>
+    ${['A','B','C','D','E'].map(riga).join('')}
+    <div class="small" style="margin:4px 0 8px">Gli indicatori non valutabili non entrano nel calcolo: i pesi si ridistribuiscono sugli altri. Il profilo del locale è «${profiloLocale(ls)}»: quello che manca è elencato qui sotto.</div>
+    ${ls.perche.length?`<b>Perché conviene</b><ul>${li(ls.perche)}</ul>`:''}
+    ${ls.compatibili.length?`<b>Vini che stanno meglio</b><ul>${li(ls.compatibili)}</ul>`:''}
+    ${ls.primo?`<b>Da proporre per primo</b><ul><li>${esc(ls.primo.name)}</li></ul>`:''}
+    ${ls.crit.length?`<b>Da tenere presente</b><ul>${li(ls.crit)}</ul>`:''}
+    <b>Cosa non sappiamo ancora</b><ul>${li(ls.manca)}</ul>
+    ${lsVerifica(l)}
+    ${lsSito(l)}
+    <div class="small" style="margin-top:8px">Fonti: categoria, indirizzo e contatti del locale da Overture Maps (non verificati, data di aggiornamento non nota); vini, prezzi e sede dal sito della cantina o inseriti a mano. Dove indicato, lettura automatica del sito del locale o verifica fatta da te. Analisi prodotta da regole dichiarate, senza dati storici di vendita.</div>
+  </details>`;
+}
+function lsVerifica(l){
+  const ve=verif[l.id]||{};
+  const sel=(campo,opz)=>`<select data-ver="${esc(l.id)}" data-vf="${campo}">${opz.map(([v,t])=>`<option value="${v}"${(ve[campo]||'')===v?' selected':''}>${t}</option>`).join('')}</select>`;
+  return `<div style="margin-top:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px">
+    <b>Cosa sai di questo locale</b> <span class="small">(due clic dopo una telefonata o una visita: il punteggio si aggiorna)</span>
+    <div class="row" style="margin-top:8px">
+      <label>Ha una carta dei vini?${sel('carta',[['','Non lo so'],['si','Sì'],['no','No']])}</label>
+      <label>Ha già vini della tua regione?${sel('regione',[['','Non lo so'],['si','Sì'],['no','No']])}</label>
+      <label>Fascia di prezzo${sel('fascia',[['','Non lo so'],['economica','Economica'],['media','Media'],['alta','Alta']])}</label>
+    </div></div>`;
+}
+function lsSito(l){
+  const li=locInfo[l.id]; if(!li) return '';
+  if(li.vivo===false) return `<div class="small" style="margin-top:8px"><b>Dal suo sito:</b> non risponde (${esc(li.motivo||'non raggiungibile')}). Letto il ${esc(li.data||'')}.</div>`;
+  const parti=[];
+  if(li.vuoto) parti.push('la pagina è quasi vuota per un lettore automatico');
+  parti.push(li.vino>=3?('parla di vino'+(li.carta?' e cita la carta dei vini':'')):'non parla di vino (non vuol dire che non ne venda)');
+  if(li.sommelier) parti.push('cita sommelier o associazioni del vino');
+  if(li.degust) parti.push('organizza degustazioni');
+  if(li.naturali) parti.push('cita vini naturali o biologici');
+  if(li.piccoli) parti.push('parla di piccoli produttori o vini del territorio');
+  if((li.uve||[]).length) parti.push('vitigni nominati: '+li.uve.slice(0,8).join(', '));
+  if((li.regioni||[]).length) parti.push('zone nominate: '+li.regioni.join(', '));
+  if((li.piatti||[]).length) parti.push('piatti: '+li.piatti.join(', '));
+  if(li.pdf) parti.push(li.pdf+' menu in PDF che non ho letto');
+  return `<div class="small" style="margin-top:8px"><b>Dal suo sito</b> (${li.pagine||1} pagine, letto il ${esc(li.data||'')}): ${esc(parti.join(' · '))}.</div>`;
+}
+function ridisegnaCard(id, apri){
+  const l=leads[id]; if(!l) return; lsTocca(l); if(apri) APERTI.add(id);
+  const el=[...document.querySelectorAll('#rows .lead')].find(a=>a.dataset.lid===id); if(!el) return;
+  el.insertAdjacentHTML('afterend', card(l)); const nuovo=el.nextElementSibling; el.remove();
+  if(apri){ const d=nuovo.querySelector('.lsbox'); if(d) d.open=true; }
+  pianifica();
+}
+// legge il sito di un locale (server locale avvia.py oppure funzione online) e ne ricorda i segnali
+async function chiediSitoLocale(web){
+  for(const v of ['/api/analizza','/.netlify/functions/analizza']){
+    for(let tentativo=0; tentativo<3; tentativo++){
+      let r; try{ r=await fetch(v+'?tipo=locale&url='+encodeURIComponent(web)); }catch(e){ break; }
+      let jj; try{ jj=await r.json(); }catch(e){ break; }
+      if(r.status===429){ await new Promise(ok=>setTimeout(ok,3000)); continue; }      // troppo veloce: aspetto e riprovo
+      if(!r.ok) throw new Error(jj.errore||('errore '+r.status));
+      return jj;
+    }
+  }
+  throw new Error('qui online non si leggono i siti dei locali');
+}
+function salvaSitoLocale(id, j){
+  locInfo[id]={vivo:j.vivo, motivo:j.motivo, data:j.data||new Date().toISOString().slice(0,10), vino:j.vino, carta:j.carta, uve:j.uve, regioni:j.regioni, piatti:j.piatti,
+    pdf:j.pdf, pagine:j.pagine, vuoto:j.vuoto, prod:j.prod, social:j.social||{}, vinoN:j.vinoN, sommelier:j.sommelier, degust:j.degust, naturali:j.naturali, piccoli:j.piccoli,
+    ig:!!((j.social||{}).instagram)};
+  save('mv_loc',locInfo);
+}
+async function leggiSitoLocale(id, btn){
+  const l=leads[id]; if(!l||!l.web) return;
+  btn.disabled=true; btn.textContent='Leggo il sito...';
+  try{ salvaSitoLocale(id, await chiediSitoLocale(l.web)); ridisegnaCard(id,true); }
+  catch(e){ btn.disabled=false; btn.textContent='Non riuscito: riprova'; btn.title=e.message; }
+}
+// dopo ogni ricerca: leggo da solo i siti dei primi 30 locali (quelli già letti negli ultimi 30 giorni li salto)
+const AUTO_SITI = 30;
+let autoGiro = 0;
+function sitoDaLeggere(l){
+  if(!urlSicuro(l.web) || /instagram|facebook|tripadvisor|thefork|justeat|deliveroo|glovo/i.test(l.web)) return false;
+  const li=locInfo[l.id]; if(!li) return true;
+  if(li.vinoN==null) return true;                                   // letto con la versione vecchia: rileggo per i segnali nuovi
+  return (Date.now()-new Date(li.data).getTime())/864e5 > 30;
+}
+function progres(f,t){ const b=$('autoprog'); if(!b) return; b.style.display=t?'block':'none'; b.firstElementChild.style.width=(t?Math.min(100,f/t*100):0)+'%'; }
+async function leggiSitiPrimi(){
+  const giro=++autoGiro, st=$('autositi'); let fatti=0, totale=0;
+  // più giri: leggendo i siti i punteggi cambiano e nei primi 30 entrano altri locali (al massimo 3 giri)
+  for(let passo=0; passo<3 && giro===autoGiro; passo++){
+    const ord=Object.values(leads).filter(l=>l.type!=='importatore' && !nascosto(l) && PUNT[l.id]).sort((a,b)=>leadN(b)-leadN(a));
+    const coda=ord.slice(0,AUTO_SITI).filter(sitoDaLeggere);
+    if(!coda.length) break;
+    totale+=coda.length;
+    const lavora=async()=>{ while(coda.length && giro===autoGiro){
+      const l=coda.shift();
+      try{ salvaSitoLocale(l.id, await chiediSitoLocale(l.web)); }catch(e){ locInfo[l.id]={vivo:false, motivo:String(e.message||e).slice(0,60), data:new Date().toISOString().slice(0,10), vinoN:0}; save('mv_loc',locInfo); }
+      lsTocca(l); fatti++; progres(fatti,totale); st.textContent=`Leggo i siti dei primi ${AUTO_SITI} locali per affinare il punteggio: ${fatti} letti...`; pianifica();
+    } };
+    await Promise.all([lavora(),lavora(),lavora()]);       // tre alla volta
+    await new Promise(ok=>setTimeout(ok,1500));            // lascio arrivare i punteggi nuovi prima di ricontrollare i primi 30
+  }
+  if(giro===autoGiro) progres(0,0);
+  if(giro===autoGiro && fatti) st.textContent=`Ho letto i siti di ${fatti} locali in cima alla lista: il punteggio ora tiene conto di cosa dicono.`;
+}
+function salvaEsito(id,stato){
+  const l=leads[id]; if(!l) return; const ls=leadScore(l);
+  if(stato===ESITI[0]) delete esiti[id];
+  else esiti[id]={stato, nome:l.nome, tipo:l.type, cucina:l.cucina, comune:l.ric, lead:ls.lead, fit:ls.fit, conf:ls.conf, ind:ls.ind, data:new Date().toISOString().slice(0,10)};
+  save('mv_esiti',esiti); aggiornaEsiti();
+}
+// quando premi WhatsApp, Email o Chiama il motore segna da solo "Contattato", con data e canale (resta nel tuo browser)
+function registraContatto(id, canale){
+  const l=leads[id]; if(!l) return;
+  const oggi=new Date().toISOString().slice(0,10), ls=leadScore(l);
+  let e=esiti[id];
+  if(!e) e=esiti[id]={stato:'Contattato', nome:l.nome, tipo:l.type, cucina:l.cucina, comune:l.ric, lead:ls.lead, fit:ls.fit, conf:ls.conf, ind:ls.ind, data:oggi, primo:oggi, canali:[]};
+  else if(e.stato===ESITI[0]) e.stato='Contattato';
+  e.primo=e.primo||oggi; e.ultimo=oggi; e.n=(e.n||0)+1;
+  if(!(e.canali||(e.canali=[])).includes(canale)) e.canali.push(canale);
+  save('mv_esiti',esiti); aggiornaEsiti();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-contatto]'); if(!a) return;
+  registraContatto(a.dataset.lid, a.dataset.contatto);
+  setTimeout(()=>ridisegnaCard(a.dataset.lid,false),700);        // dopo, perché il collegamento si apra prima
+});
+// scarica gli esiti in un file (CSV) da mandare a chi segue il pilota
+function esportaEsiti(){
+  const celle=['comune','locale','tipo','esito','canali','primo contatto','ultimo contatto','n. contatti','punteggio','fit','data esito'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const righe=[celle.map(q).join(';')].concat(Object.values(esiti).map(e=>[e.comune,e.nome,e.tipo,e.stato,(e.canali||[]).join(' + '),e.primo||'',e.ultimo||'',e.n||'',e.lead,e.fit,e.data].map(q).join(';')));
+  const b=new Blob(['\ufeff'+righe.join('\n')],{type:'text/csv;charset=utf-8'}), u=URL.createObjectURL(b), a=document.createElement('a');
+  a.href=u; a.download='esiti-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+function aggiornaEsiti(){ const n=Object.keys(esiti).length, ok=Object.values(esiti).filter(e=>/ordine|^cliente$/i.test(e.stato)).length;
+  const c=Object.values(esiti).filter(e=>e.stato!==ESITI[0]).length;
+  $('esiticount').innerHTML = n ? `Contattati: ${c}${ok?' · ordini o clienti: '+ok:''} · <a href="#" id="esporta" style="font-weight:600">Esporta gli esiti</a>` : ''; }
+
+function leadN(l){ const v=leadScore(l).lead; return v==null?-1:v; }
+function filtered(){
+  const q=$('q').value.toLowerCase(), t=$('ftype').value, c=$('fcontact').value;
+  const maxSede=+$('fsede').value||0, perSede=$('fordine').value==='sede', perCanale=$('fordine').value==='canale';
+  const tutti=$('fnasc').checked;
+  return Object.values(leads).filter(l=>
+    (tutti||!nascosto(l)) &&
+    (!q||(l.nome+' '+l.addr).toLowerCase().includes(q)) && (!t||l.type===t) &&
+    (c===''||canale(l)<=+c) &&
+    (!$('fver').value||($('fver').value==='SI'?l.vi==='SI':!!l.vi)) &&
+    (!maxSede||l.kmSede==null||l.kmSede<=maxSede) &&
+    true
+  ).sort((a,b)=>perCanale ? (canale(a)-canale(b)||leadN(b)-leadN(a)||a.km-b.km)
+    : perSede&&a.kmSede!=null&&b.kmSede!=null ? (a.kmSede-b.kmSede||leadN(b)-leadN(a)||canale(a)-canale(b))
+    : (leadN(b)-leadN(a)||canale(a)-canale(b)||a.km-b.km));      // a parità di punteggio, prima chi ha WhatsApp
+}
+function card(l){
+  const p=pairFor(l), ls=leadScore(l), es=(esiti[l.id]||{}).stato||ESITI[0], nasc=nascosto(l);
+  const web=urlSicuro(l.web), ig=urlSicuro(l.ig), soc=urlSicuro(l.soc), tel=telSicuro(l.phone), mail=mailSicura(l.email);
+  // un solo collegamento per tipo (Sito, Facebook, Instagram, TikTok): prima quelli letti sul sito del locale, che sono i suoi profili ufficiali
+  const visti=new Set(), link=u=>{ if(!u) return ''; const e=etichettaLink(u); if(visti.has(e)) return ''; visti.add(e);
+    return `<a target="_blank" rel="noopener noreferrer" href="${esc(u)}">${e}</a>`; };
+  const contatti=[
+    tel?`<span>${IC.tel}${esc(fmtTel(tel))}</span>`:'',
+    mail?`<span>${IC.mail}${esc(mail)}</span>`:'',
+    ...Object.values((locInfo[l.id]||{}).social||{}).map(u=>urlSicuro(u)).concat([web, ig, soc]).sort((a,b)=>(etichettaLink(a)==='Sito'?0:1)-(etichettaLink(b)==='Sito'?0:1)).map(link)
+  ].filter(Boolean).join('');
+  return `<article class="lead" data-lid="${esc(l.id)}">
+    <div class="score ${ls.lead==null?'wait':ls.classe}" title="Punteggio da 0 a 100: da chi partire. È una stima, non una garanzia">${ls.lead==null?'':ls.lead}</div>
+    <div>
+      <div class="name">${esc(l.nome)}${ls.lead==null?'':`<span class="prio ${ls.classe}">${LS_CLASSI[ls.classe]}</span>`}${nasc==='prod'?'<span class="prio prod">Probabile produttore</span>':nasc==='tu'?'<span class="prio prod">Tolto da te</span>':ls.prod==='dubbio'?'<span class="prio dub">Forse un produttore: verifica</span>':ls.prod==='proprio'?'<span class="prio dub">Produce vino proprio</span>':''}${ls.catena?'<span class="prio prod" title="Di solito il vino lo sceglie la sede centrale">Catena</span>':''}</div>
+      <div class="meta">${esc(TYPES[l.type].label)} · ${l.type==='importatore'?esc(PAESI[l.paese]||'estero')+' · '+esc(l.cucina||'importatore')+' · spedisci i campioni':l.type==='ecommerce'?'vende online in tutta Italia':(l.kmSede!=null?'<b>a '+l.kmSede+' km da te</b>'+(l.kmSede>FAR_KM?' · spedisci':''):l.km+' km dal comune cercato')}${l.addr?' · '+esc(l.addr):''}</div>
+      ${l.vi?`<div class="small" style="margin-top:4px"><b>${l.vi==='SI'?'Verificato: adatto':'Verificato: forse'}</b>${l.vnota?' · '+esc(l.vnota):''}</div>`:''}
+      ${p.wine?`<div class="proponi">Proponi <b>${esc(p.wine.name)}</b>${p.why?` <span class="small">· ${esc(p.why)}</span>`:''}</div>`:`<div class="proponi small">${esc(p.why)}</div>`}
+      ${(locInfo[l.id]&&locInfo[l.id].vivo&&locInfo[l.id].vinoN>=3)?`<div class="small" style="margin-top:6px">Dal suo sito: ${esc([locInfo[l.id].vinoN>=10?'parla molto di vino':'parla di vino', locInfo[l.id].sommelier?'sommelier':'', locInfo[l.id].degust?'degustazioni':'', locInfo[l.id].naturali?'vini naturali':''].filter(Boolean).join(' · '))}</div>`:''}
+      ${l.type==='importatore'?'':`<div class="small" style="margin-top:8px">Profilo del locale: <b title="Quanto sappiamo di questo locale. Apri «Perché questo punteggio» per vedere cosa manca">${profiloLocale(ls)}</b></div>`}
+      <div class="contacts">${contatti||'<span class="small">Nessun contatto in elenco: usa la mappa.</span>'}</div>
+      ${lsDettaglio(l,ls)}
+    </div>
+    <div class="side">
+      <div class="act">${actions(l)}</div>
+      <div class="sub">
+        <a class="lnk" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lon}">Mappa</a>
+        ${urlSicuro(l.web)&&!locInfo[l.id]&&l.type!=='importatore'?`<button class="lnk" data-leggi="${esc(l.id)}">Leggi il sito del locale</button>`:''}
+        ${nasc==='tu' ? `<button class="lnk" data-ripr="${esc(l.id)}">Rimetti in elenco</button>`
+          : (nasc==='prod'||ls.prod==='dubbio') ? `<button class="lnk" data-sicli="${esc(l.id)}">È un cliente: tienilo</button>${nasc?'':`<button class="lnk" data-nocli="${esc(l.id)}">Non è un cliente</button>`}`
+          : `<button class="lnk" data-nocli="${esc(l.id)}" title="Lo tolgo dall'elenco e non te lo ripropongo">Non è un cliente</button>`}
+        <select data-esito="${esc(l.id)}" title="Com'è andata?" aria-label="Com'è andata?">${ESITI.map(x=>`<option${x===es?' selected':''}>${x}</option>`).join('')}</select>
+      </div>
+      ${(esiti[l.id]&&esiti[l.id].primo)?`<div class="small">Contattato il ${esc(esiti[l.id].primo.split('-').reverse().join('/'))}${(esiti[l.id].canali||[]).length?' · '+esc(esiti[l.id].canali.join(' + ')):''}</div>`:''}
+    </div>
+  </article>`;
+}
+function render(dalServer){
+  if(typeof renderSampleMsgs==='function') renderSampleMsgs();
+  if(typeof sede==='function'){ for(const l of Object.values(leads)) l.kmSede=kmSede(l);
+    const ok=!!sede(); $('fsede').disabled=!ok; $('fordine').querySelector('option[value=sede]').disabled=!ok; if(!ok){ $('fsede').value=''; if($('fordine').value==='sede') $('fordine').value='prob'; } }
+  { const h=$('nohint'); const manca=!(myWines().length||(cfg.cantina||'').trim());
+    h.style.display=manca?'block':'none';
+    h.textContent=manca?'Dimmi che vini produci e ti dico a chi proporli: scrivi il sito della tua cantina al punto 1 e premi «'+TXT.bAna+'», oppure aggiungi i vini a mano.':''; }
+  aggiornaEsiti();
+  let nProd=0, nTu=0;
+  { const ord=Object.values(leads).filter(l=>{ const h=nascosto(l); if(h==='prod') nProd++; if(h==='tu') nTu++; return !h; }).sort((a,b)=>leadN(b)-leadN(a)||canale(a)-canale(b)||a.km-b.km);
+    POS={}; ord.forEach((l,i)=>POS[l.id]=i+1); NPOS=ord.length;
+    TOP=new Set(ord.filter(l=>PUNT[l.id]&&!PUNT[l.id][4]).slice(0,20).map(l=>l.id)); }
+  { const b=$('nascosti'), parti=[]; if(nProd) parti.push(nProd+(nProd===1?' probabile produttore di vino':' probabili produttori di vino')); if(nTu) parti.push(nTu+(nTu===1?' tolto da te':' tolti da te'));
+    b.style.display=parti.length?'flex':'none'; $('nasctxt').textContent='Nascosti dall\'elenco: '+parti.join(' · ')+'.'; if(!parti.length) $('fnasc').checked=false; }
+  const rows=filtered();
+  $('empty').textContent=rows.length?'':(Object.keys(leads).length?'I filtri nascondono tutti i locali trovati. Allarga i filtri qui sopra per rivederli.':emptyMsg); $('empty').style.display=rows.length?'none':'block';
+  $('count').textContent = rows.length
+    ? `${rows.length} ${MODO==='estero'?'importatori':'locali'}${rows.length>MOSTRA?' · ne vedi '+Math.min(MOSTRA,rows.length)+', i migliori in cima':''}`
+    : '';
+  { const mostra=CERCATO||Object.keys(leads).length>0;
+    ['legenda','barra','filtri','nohint'].forEach(id=>{ const e=$(id); if(e && !mostra) e.style.display='none'; else if(e && id!=='nohint') e.style.display=''; });
+    if(!mostra) $('empty').style.display='none'; }
+  RIGHE=rows.slice(0,MOSTRA);
+  $('altri').innerHTML = rows.length>MOSTRA ? `<button class="ghost" id="piu">Mostra altri ${Math.min(30,rows.length-MOSTRA)} ${MODO==='estero'?'importatori':'locali'}</button>` : '';
+  if(Object.keys(leads).length && puntErr) $('count').textContent=(rows.length?rows.length+(MODO==='estero'?' importatori · ':' locali · '):'')+'punteggio non disponibile: '+puntErr;
+  $('rows').innerHTML=RIGHE.map(card).join('');
+  if(!dalServer) pianifica();
+}
+document.addEventListener('toggle',e=>{ const d=e.target; if(d.dataset&&d.dataset.dl){ if(d.open) APERTI.add(d.dataset.dl); else APERTI.delete(d.dataset.dl); } },true);
+$('bfiltra').addEventListener('click',()=>{ const f=$('filtri'); f.hidden=!f.hidden; $('bfiltra').setAttribute('aria-expanded',String(!f.hidden)); });
+['q','ftype','fver','fcontact','fsede','fordine','fnasc'].forEach(id=>$(id).addEventListener('input',()=>{ MOSTRA=30; render(); }));
+$('altri').addEventListener('click',e=>{ if(e.target.id==='piu'){ MOSTRA+=30; render(); } });
+$('rows').addEventListener('change',e=>{ const el=e.target;
+  if(el.dataset.esito) salvaEsito(el.dataset.esito, el.value);
+  if(el.dataset.ver){ const id=el.dataset.ver; const v=verif[id]||{}; if(el.value) v[el.dataset.vf]=el.value; else delete v[el.dataset.vf];
+    if(Object.keys(v).length) verif[id]=v; else delete verif[id]; save('mv_ver',verif); ridisegnaCard(id,true); }
+});
+$('esiticount').addEventListener('click',e=>{ if(e.target.id==='esporta'){ e.preventDefault(); esportaEsiti(); } });
+$('rows').addEventListener('click',e=>{ const b=e.target.closest('[data-leggi]'); if(b) leggiSitoLocale(b.dataset.leggi,b); });
+$('rows').addEventListener('click',e=>{
+  const no=e.target.closest('[data-nocli]'), si=e.target.closest('[data-sicli]'), ri=e.target.closest('[data-ripr]');
+  if(no){ const l=leads[no.dataset.nocli]; if(!l) return; noCli[l.id]={nome:l.nome, k:nomeChiave(l.nome), data:new Date().toISOString().slice(0,10)}; delete siCli[l.id]; }
+  else if(si){ const l=leads[si.dataset.sicli]; if(!l) return; siCli[l.id]=1; delete noCli[l.id]; lsTocca(l); }
+  else if(ri){ const l=leads[ri.dataset.ripr]; if(!l) return; const k=nomeChiave(l.nome); Object.keys(noCli).forEach(id=>{ if(id===l.id||noCli[id].k===k) delete noCli[id]; }); }
+  else return;
+  save('mv_no',noCli); save('mv_si',siCli); render();
+});
+
+render();
+primoAvvio();
+</script>
+</body>
+</html>

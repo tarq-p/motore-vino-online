@@ -1,0 +1,1 @@
+(window.MV_T=window.MV_T||{})["47_146"]=[["ec66f922b2a0","Dammusi Rekhale","h","hotel","+390923916605","","francescaferreri@libero.it","https://www.facebook.com/512893185441498","VIA nikà, Pantelleria",36.74609,11.9908],["833a27335107","Dammuso Bruna","h","lodging","","","","https://www.facebook.com/114101428439195","Via del Glicine, 12, Pantelleria",36.74739,11.99942]];

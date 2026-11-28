@@ -1,0 +1,1 @@
+(window.MV_T=window.MV_T||{})["28_176"]=[["6a48fbfd9c36","Rifugio Emilio Questa","h","lodge","+3901711988388","https://www.rifugioquesta.it/","emilioquesta@gmail.com","https://www.facebook.com/262260184593","Lago Portette, Valdieri",44.18284,7.21634]];
