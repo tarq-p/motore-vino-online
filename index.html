@@ -20,6 +20,20 @@
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
+<!--SCADENZA-DB-->
+<div id="scadDb" style="position:sticky;top:0;z-index:99999;background:#b91c1c;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+⚠️ Il database è in scadenza — tempo rimasto: <span id="scadDbT" style="font-variant-numeric:tabular-nums;background:rgba(0,0,0,.25);padding:2px 8px;border-radius:6px"></span>
+</div>
+<script>
+(function(){var fine=new Date(2026,11,26,23,59,59).getTime();var el=document.getElementById('scadDbT');
+function p(n){return String(n).padStart(2,'0')}
+function t(){var d=fine-Date.now();if(d<=0){el.textContent='scaduto';return}
+var g=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+el.textContent=g+'g '+p(h)+':'+p(m)+':'+p(s)}
+t();setInterval(t,1000)})();
+</script>
+<!--/SCADENZA-DB-->
+
 
 <header class="hero"><div class="in">
   <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24c1 15-3 25-12 26-9-1-13-11-12-26z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M22 23h20c-1 8-4 11-10 12-6-1-9-4-10-12z" fill="#d3a85c"/><path d="M32 37v17M23 54h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span>vendiltuovino.it</span></div>
